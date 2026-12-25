@@ -1,6 +1,6 @@
 # 📱 배포 안내 — GitHub Pages에 올리고 안드로이드 홈 화면에 추가하기
 
-이 폴더(`japanese-pwa`)는 서버 없이 동작하는 일본어 학습 앱이에요.
+이 폴더(`japanese-pwa`)는 서버 없이 동작하는 외국어 학습 앱이에요. 일본어·중국어(하루 5문장, 7일)와 한중일 한자 비교(간체·번체·한국·일본) 탭이 들어 있어요.
 아래 **5단계**만 따라 하면 무료로 주소를 만들고, 안드로이드 크롬에서 홈 화면 아이콘으로 쓸 수 있어요.
 (컴퓨터 크롬/엣지에서 하는 걸 추천해요. 폰에서도 같은 메뉴로 할 수 있어요.)
 
@@ -28,7 +28,7 @@
   - `index.html`
   - `manifest.json`
   - `sw.js`
-  - `data` 폴더 (안에 `ja.json`)
+  - `data` 폴더 (안에 `ja.json`, `zh.json`, `hanja.json`)
   - `icons` 폴더 (안에 `icon-192.png`, `icon-512.png`)
 - `data`·`icons` 폴더를 통째로 끌어다 놓아야 폴더 구조가 그대로 유지돼요.
 - 아래 초록색 **Commit changes** 버튼 클릭. (이미 `japanese-pwa.zip`을 받았다면 압축을 풀어서 그 안의 파일을 올려요.)
@@ -68,12 +68,15 @@
 
 1. GitHub 저장소에서 바꿀 파일을 열고 연필(Edit) 아이콘 → 수정 → **Commit changes**.
    (새 파일로 덮어쓰려면 **Add file → Upload files**로 다시 올려요.)
-2. `index.html`·`manifest.json`·`data/ja.json`을 고쳤다면 `sw.js` 맨 위의
-   `const CACHE = 'ja-pwa-v1';`을 **`ja-pwa-v2`** 처럼 버전을 하나 올려 주세요.
+2. `index.html`·`manifest.json`·`data/*.json`을 고쳤다면 `sw.js` 맨 위의
+   `const CACHE = 'ja-pwa-v2';`을 **`ja-pwa-v3`** 처럼 버전을 하나 올려 주세요.
    (폰에 남아 있는 예전 파일 대신 새 파일이 받아져요.)
 3. 폰에서 앱을 완전히 닫았다가 다시 열거나, Chrome에서 페이지를 두 번 새로고침해요.
-4. `data/ja.json`의 문장을 추가할 때는 각 문장에 `id`, `day`, `sentence`, `reading`, `meaning`, `tip`을 모두 넣고,
+4. `data/ja.json`·`data/zh.json`의 문장을 추가할 때는 각 문장에 `id`, `day`, `sentence`, `reading`, `meaning`, `tip`을 모두 넣고,
    `day`는 1~7 중 하나로 맞춰요. (앱이 같은 날 문장에서 퀴즈 보기를 자동으로 만들어요.)
+   - 중국어(`zh.json`)는 `sentence`에 간체, `traditional`에 번체, `reading`에 병음을 넣어요. 빈칸 위치를 직접 정하려면 `blank: { "head": …, "answer": … }`를 넣으면 돼요.
+   - 한자(`hanja.json`)는 `characters` 배열에 `ko`(훈·음), `hun`, `eum`, `koWords`, `simp`, `trad`, `pinyin`, `jp`, `jpOn`, `jpKun`, `zhWord…`, `jpWord…`, `note`를 넣어요.
+   - 진행 기록은 탭마다 따로 저장돼요(`ja_progress_v1`, `zh_progress_v1`, `hanja_progress_v1`, 마지막으로 본 탭은 `lang_tab_v1`).
 
 ---
 
@@ -81,10 +84,12 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `index.html` | 앱 화면과 게임 로직 전체 (4종 게임, 오답 복습, 연속 학습일, 발음 듣기) |
+| `index.html` | 앱 화면과 게임 로직 전체 (일본어·중국어 4종 게임, 한자 비교 카드·퀴즈, 오답 복습, 연속 학습일, 발음 듣기) |
 | `data/ja.json` | 일본어 7일치 35문장 데이터 (하루 5문장) |
+| `data/zh.json` | 중국어 7일치 35문장 데이터 (간체·번체·병음·뜻·팁) |
+| `data/hanja.json` | 한중일 한자 비교 7일치 35자 (간체·번체·한국 훈·음·일본 신자체·읽기·단어) |
 | `manifest.json` | 앱 이름·아이콘·홈 화면 설치 설정 |
-| `sw.js` | 오프라인 캐시 (`CACHE = 'ja-pwa-v1'`) |
+| `sw.js` | 오프라인 캐시 (`CACHE = 'ja-pwa-v2'`) |
 | `icons/icon-192.png`, `icons/icon-512.png` | 홈 화면 아이콘 |
 | `DEPLOY.md` | 이 안내 파일 |
 
@@ -96,6 +101,6 @@
 |---|---|
 | 주소를 열면 **404** | 4단계를 다시 확인해요. Branch가 `main`, 폴더가 `/(root)`인지, 저장소 안에 `index.html`이 바로 보이는지 확인. Pages 저장 후 1~2분 더 기다려요. |
 | **홈 화면에 추가** 메뉴가 없어요 | Chrome 메뉴(⋮)를 아래로 스크롤해 찾아보고, 주소가 `https://`가 맞는지 확인해요. 삼성 인터넷이면 다른 브라우저 대신 Chrome에서 열어요. |
-| 문장을 불러오지 못했어요 | 인터넷 연결을 확인하고 새로고침해요. `data/ja.json`을 `data` 폴더 안에 올렸는지 확인해요. |
+| 문장을 불러오지 못했어요 | 인터넷 연결을 확인하고 새로고침해요. `data` 폴더 안에 `ja.json`·`zh.json`·`hanja.json`이 모두 있는지 확인해요. |
 | 고친 내용이 안 보여요 | `sw.js`의 CACHE 버전을 올렸는지 확인하고, 앱을 완전히 닫았다가 다시 열어요. |
 | 소리가 안 나요 | 위의 TTS 설정을 확인해요. 기기에 일본어 음성이 없으면 브라우저가 영어식으로 읽을 수 있어요. |

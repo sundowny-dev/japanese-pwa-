@@ -1,0 +1,416 @@
+{
+  "lang": "zh",
+  "title": "중국어 매일 5문장",
+  "subtitle": "하루 5문장 · 기억 되살리기 7일",
+  "version": 1,
+  "days": [
+    {
+      "day": 1,
+      "title": "인사·다시 시작",
+      "theme": "안녕·감사·사과"
+    },
+    {
+      "day": 2,
+      "title": "식당·주문",
+      "theme": "메뉴·맛·계산"
+    },
+    {
+      "day": 3,
+      "title": "카페·쇼핑",
+      "theme": "주문·가격·카드"
+    },
+    {
+      "day": 4,
+      "title": "길 묻기·교통",
+      "theme": "지하철·버스·공항"
+    },
+    {
+      "day": 5,
+      "title": "일상 대화·약속",
+      "theme": "시간 묻기·만남"
+    },
+    {
+      "day": 6,
+      "title": "숫자·시간·결제",
+      "theme": "시간·금액·간편결제"
+    },
+    {
+      "day": 7,
+      "title": "여행·곤란",
+      "theme": "길 잃음·분실·도움"
+    }
+  ],
+  "sentences": [
+    {
+      "id": 1,
+      "day": 1,
+      "sentence": "你好",
+      "traditional": "你好",
+      "reading": "nǐ hǎo",
+      "meaning": "안녕하세요",
+      "tip": "가장 기본 인사. 더 정중하게는 您好(nín hǎo)"
+    },
+    {
+      "id": 2,
+      "day": 1,
+      "sentence": "好久不见",
+      "traditional": "好久不見",
+      "reading": "hǎo jiǔ bú jiàn",
+      "meaning": "오랜만이에요",
+      "tip": "직역하면 '오래 보지 못했다'. 不은 4성 앞에서 bú로 읽어요"
+    },
+    {
+      "id": 3,
+      "day": 1,
+      "sentence": "谢谢",
+      "traditional": "謝謝",
+      "reading": "xiè xie",
+      "meaning": "고마워요",
+      "tip": "두 번째 谢는 가볍게. 답은 不客气(bú kèqi)"
+    },
+    {
+      "id": 4,
+      "day": 1,
+      "sentence": "对不起",
+      "traditional": "對不起",
+      "reading": "duì bu qǐ",
+      "meaning": "미안해요",
+      "tip": "对不起는 사과, 不好意思(bù hǎoyìsi)는 가벼운 '실례합니다'"
+    },
+    {
+      "id": 5,
+      "day": 1,
+      "sentence": "没关系",
+      "traditional": "沒關係",
+      "reading": "méi guān xi",
+      "meaning": "괜찮아요",
+      "tip": "직역하면 '관계없다'. 사과·감사에 두루 쓰는 답"
+    },
+    {
+      "id": 6,
+      "day": 2,
+      "sentence": "请给我菜单",
+      "traditional": "請給我菜單",
+      "reading": "qǐng gěi wǒ cài dān",
+      "meaning": "메뉴 주세요",
+      "tip": "请은 '부디', 给는 '주다', 我는 '나'"
+    },
+    {
+      "id": 7,
+      "day": 2,
+      "sentence": "这个很好吃",
+      "traditional": "這個很好吃",
+      "reading": "zhè ge hěn hǎo chī",
+      "meaning": "이거 정말 맛있어요",
+      "tip": "这个(zhè ge)는 '이것', 好吃는 '맛있다'"
+    },
+    {
+      "id": 8,
+      "day": 2,
+      "sentence": "我不吃辣",
+      "traditional": "我不吃辣",
+      "reading": "wǒ bù chī là",
+      "meaning": "저는 매운 거 못 먹어요",
+      "tip": "不은 동사 앞에서 '안 ~하다'. 辣는 '맵다'"
+    },
+    {
+      "id": 9,
+      "day": 2,
+      "sentence": "买单",
+      "traditional": "買單",
+      "reading": "mǎi dān",
+      "meaning": "계산할게요",
+      "tip": "식당에서 '계산서 주세요'는 买单·结账(jié zhàng)"
+    },
+    {
+      "id": 10,
+      "day": 2,
+      "sentence": "可以打包吗",
+      "traditional": "可以打包嗎",
+      "reading": "kě yǐ dǎ bāo ma",
+      "meaning": "포장해 주세요",
+      "tip": "可以…吗는 '~해도 되나요?', 打包는 '포장하다'",
+      "blank": {
+        "head": "可以",
+        "answer": "打包吗"
+      }
+    },
+    {
+      "id": 11,
+      "day": 3,
+      "sentence": "我要一杯冰美式",
+      "traditional": "我要一杯冰美式",
+      "reading": "wǒ yào yì bēi bīng měi shì",
+      "meaning": "아이스 아메리카노 한 잔 주세요",
+      "tip": "一은 4성 앞에서 yí, 그 밖에는 yì로 읽어요. 一杯(bēi)는 yì"
+    },
+    {
+      "id": 12,
+      "day": 3,
+      "sentence": "这个多少钱",
+      "traditional": "這個多少錢",
+      "reading": "zhè ge duō shao qián",
+      "meaning": "이거 얼마예요?",
+      "tip": "多少(duōshao)는 '얼마', 钱은 '돈'",
+      "blank": {
+        "head": "这个",
+        "answer": "多少钱"
+      }
+    },
+    {
+      "id": 13,
+      "day": 3,
+      "sentence": "可以刷卡吗",
+      "traditional": "可以刷卡嗎",
+      "reading": "kě yǐ shuā kǎ ma",
+      "meaning": "카드 쓸 수 있어요?",
+      "tip": "刷卡(shuā kǎ)는 '카드를 긁다'. 카드는 卡",
+      "blank": {
+        "head": "可以",
+        "answer": "刷卡吗"
+      }
+    },
+    {
+      "id": 14,
+      "day": 3,
+      "sentence": "太贵了，便宜一点吧",
+      "traditional": "太貴了，便宜一點吧",
+      "reading": "tài guì le, piányi yìdiǎn ba",
+      "meaning": "너무 비싸요, 조금 깎아 주세요",
+      "tip": "太~了는 '너무 ~하다', 一点은 '조금', 吧는 부드러운 제안"
+    },
+    {
+      "id": 15,
+      "day": 3,
+      "sentence": "我只是看看",
+      "traditional": "我只是看看",
+      "reading": "wǒ zhǐ shì kàn kan",
+      "meaning": "그냥 구경하는 거예요",
+      "tip": "只是는 '다만', 看看는 부드럽게 '좀 보다'"
+    },
+    {
+      "id": 16,
+      "day": 4,
+      "sentence": "请问地铁站在哪里",
+      "traditional": "請問地鐵站在哪裡",
+      "reading": "qǐng wèn dì tiě zhàn zài nǎ lǐ",
+      "meaning": "지하철역이 어디예요?",
+      "tip": "请问는 낯선 사람에게 정중하게 말 걸 때. 地铁는 '지하철'"
+    },
+    {
+      "id": 17,
+      "day": 4,
+      "sentence": "直走就到",
+      "traditional": "直走就到",
+      "reading": "zhí zǒu jiù dào",
+      "meaning": "쭉 가면 바로 도착해요",
+      "tip": "直는 '곧게', 就는 '바로'"
+    },
+    {
+      "id": 18,
+      "day": 4,
+      "sentence": "我要去机场",
+      "traditional": "我要去機場",
+      "reading": "wǒ yào qù jī chǎng",
+      "meaning": "공항에 가려고요",
+      "tip": "要去는 '~에 가려고 한다', 机场은 '공항'"
+    },
+    {
+      "id": 19,
+      "day": 4,
+      "sentence": "坐公交车要多久",
+      "traditional": "坐公交車要多久",
+      "reading": "zuò gōng jiāo chē yào duō jiǔ",
+      "meaning": "버스 타고 얼마나 걸려요?",
+      "tip": "坐는 '타다', 多久는 '얼마나 오래'",
+      "blank": {
+        "head": "坐公交车",
+        "answer": "要多久"
+      }
+    },
+    {
+      "id": 20,
+      "day": 4,
+      "sentence": "在这里下车",
+      "traditional": "在這裡下車",
+      "reading": "zài zhè lǐ xià chē",
+      "meaning": "여기서 내릴게요",
+      "tip": "在는 장소 앞에, 下车는 '차에서 내리다'"
+    },
+    {
+      "id": 21,
+      "day": 5,
+      "sentence": "你今天有空吗",
+      "traditional": "你今天有空嗎",
+      "reading": "nǐ jīn tiān yǒu kòng ma",
+      "meaning": "오늘 시간 있어요?",
+      "tip": "有空은 '시간이 있다', 没空은 '시간이 없다'",
+      "blank": {
+        "head": "你今天",
+        "answer": "有空吗"
+      }
+    },
+    {
+      "id": 22,
+      "day": 5,
+      "sentence": "我们明天见吧",
+      "traditional": "我們明天見吧",
+      "reading": "wǒ men míng tiān jiàn ba",
+      "meaning": "우리 내일 만나요",
+      "tip": "见는 '보다·만나다', 吧는 부드러운 확인"
+    },
+    {
+      "id": 23,
+      "day": 5,
+      "sentence": "一起去喝咖啡吧",
+      "traditional": "一起去喝咖啡吧",
+      "reading": "yì qǐ qù hē kā fēi ba",
+      "meaning": "같이 커피 마시러 가요",
+      "tip": "一起(yìqǐ)는 '같이', 喝는 '마시다'"
+    },
+    {
+      "id": 24,
+      "day": 5,
+      "sentence": "我很想去，可是没时间",
+      "traditional": "我很想去，可是沒時間",
+      "reading": "wǒ hěn xiǎng qù, kě shì méi shí jiān",
+      "meaning": "가고 싶은데 시간이 없어요",
+      "tip": "可是는 '그런데', 没는 有의 부정",
+      "blank": {
+        "head": "我很想去，可是",
+        "answer": "没时间"
+      }
+    },
+    {
+      "id": 25,
+      "day": 5,
+      "sentence": "到时候再联系",
+      "traditional": "到時候再聯繫",
+      "reading": "dào shí hou zài lián xì",
+      "meaning": "그때 다시 연락해요",
+      "tip": "到时候는 '그때가 되면', 再는 '다시'"
+    },
+    {
+      "id": 26,
+      "day": 6,
+      "sentence": "现在几点了",
+      "traditional": "現在幾點了",
+      "reading": "xiàn zài jǐ diǎn le",
+      "meaning": "지금 몇 시예요?",
+      "tip": "点은 '시', 几点은 '몇 시'",
+      "blank": {
+        "head": "现在",
+        "answer": "几点了"
+      }
+    },
+    {
+      "id": 27,
+      "day": 6,
+      "sentence": "一共多少钱",
+      "traditional": "一共多少錢",
+      "reading": "yí gòng duō shao qián",
+      "meaning": "다 해서 얼마예요?",
+      "tip": "一共은 '모두 합쳐'. 一은 4성 앞에서 yí",
+      "blank": {
+        "head": "一共",
+        "answer": "多少钱"
+      }
+    },
+    {
+      "id": 28,
+      "day": 6,
+      "sentence": "我只有一百块",
+      "traditional": "我只有一百塊",
+      "reading": "wǒ zhǐ yǒu yì bǎi kuài",
+      "meaning": "100위안밖에 없어요",
+      "tip": "只有는 '~만 있다', 块는 구어의 '元(위안)'",
+      "blank": {
+        "head": "我只有",
+        "answer": "一百块"
+      }
+    },
+    {
+      "id": 29,
+      "day": 6,
+      "sentence": "我要用支付宝付款",
+      "traditional": "我要用支付寶付款",
+      "reading": "wǒ yào yòng Zhīfùbǎo fù kuǎn",
+      "meaning": "알리페이로 결제할게요",
+      "tip": "支付宝는 알리페이, 用은 '~을 써서'",
+      "blank": {
+        "head": "我要用支付宝",
+        "answer": "付款"
+      }
+    },
+    {
+      "id": 30,
+      "day": 6,
+      "sentence": "可以开发票吗",
+      "traditional": "可以開發票嗎",
+      "reading": "kě yǐ kāi fā piào ma",
+      "meaning": "영수증(계산서) 발급되나요?",
+      "tip": "发票는 공식 영수증·계산서, 开는 '떼다·발행하다'",
+      "blank": {
+        "head": "可以开",
+        "answer": "发票吗"
+      }
+    },
+    {
+      "id": 31,
+      "day": 7,
+      "sentence": "我迷路了",
+      "traditional": "我迷路了",
+      "reading": "wǒ mí lù le",
+      "meaning": "길을 잃었어요",
+      "tip": "迷路는 '길을 잃다'",
+      "blank": {
+        "head": "我",
+        "answer": "迷路了"
+      }
+    },
+    {
+      "id": 32,
+      "day": 7,
+      "sentence": "我的护照丢了",
+      "traditional": "我的護照丟了",
+      "reading": "wǒ de hù zhào diū le",
+      "meaning": "여권을 잃어버렸어요",
+      "tip": "我的는 '나의', 丢了는 '잃어버렸다'"
+    },
+    {
+      "id": 33,
+      "day": 7,
+      "sentence": "请帮帮我",
+      "traditional": "請幫幫我",
+      "reading": "qǐng bāng bang wǒ",
+      "meaning": "도와주세요",
+      "tip": "帮는 '돕다'. 다급할 때는 帮帮我",
+      "blank": {
+        "head": "请",
+        "answer": "帮帮我"
+      }
+    },
+    {
+      "id": 34,
+      "day": 7,
+      "sentence": "我不会说中文",
+      "traditional": "我不會說中文",
+      "reading": "wǒ bú huì shuō zhōng wén",
+      "meaning": "중국어 못해요",
+      "tip": "不会는 '할 줄 모르다', 说는 '말하다'"
+    },
+    {
+      "id": 35,
+      "day": 7,
+      "sentence": "附近有药店吗",
+      "traditional": "附近有藥店嗎",
+      "reading": "fù jìn yǒu yào diàn ma",
+      "meaning": "근처에 약국 있어요?",
+      "tip": "附近는 '근처', 药店는 '약국'",
+      "blank": {
+        "head": "附近有",
+        "answer": "药店吗"
+      }
+    }
+  ]
+}

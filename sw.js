@@ -1,11 +1,13 @@
-/* 일본어 매일 5문장 - 오프라인 캐시 서비스 워커
- * 파일을 수정해 새로 올릴 때는 아래 CACHE 버전을 올려 주세요. (예: ja-pwa-v2)
+/* 일본어·중국어 매일 5문장 + 한중일 한자 비교 - 오프라인 캐시 서비스 워커
+ * 파일을 수정해 새로 올릴 때는 아래 CACHE 버전을 올려 주세요. (예: ja-pwa-v3)
  */
-const CACHE = 'ja-pwa-v1';
+const CACHE = 'ja-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
   './data/ja.json',
+  './data/zh.json',
+  './data/hanja.json',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

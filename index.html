@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="일본어5">
+<meta name="apple-mobile-web-app-title" content="외국어5">
 <title>일본어 매일 5문장</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -32,6 +32,8 @@
     --shadow: 0 1px 2px rgba(31, 42, 35, .05), 0 10px 28px rgba(31, 42, 35, .07);
     --radius: 20px;
     --jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Noto Sans CJK JP", "IPAGothic", "Meiryo", sans-serif;
+    --zh: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+    --glyph: "Noto Serif CJK KR", "Noto Serif KR", "Source Han Serif K", "Nanum Myeongjo", "AppleMyungjo", "Batang", "Songti SC", "SimSun", serif;
     --ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", sans-serif;
   }
 
@@ -58,8 +60,44 @@
   .app {
     max-width: 540px;
     margin: 0 auto;
-    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
   }
+
+  /* ── 언어 선택 탭 ───────────────────────── */
+  .lang-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(31, 42, 35, .04);
+  }
+  .lang-tab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 800;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+  .lang-tab .lang-ico { font-size: 13px; font-weight: 700; opacity: .72; }
+  .lang-tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(47, 122, 91, .25);
+  }
+  .lang-tab.active .lang-ico { opacity: 1; }
 
   /* ── 헤더 ─────────────────────────────── */
   .brand-row { display: flex; align-items: center; gap: 12px; }
@@ -78,6 +116,8 @@
     box-shadow: 0 4px 12px rgba(47, 122, 91, .28);
     flex: 0 0 auto;
   }
+  .brand-mark.zh { font-family: var(--zh); }
+  .brand-mark.han { font-family: var(--glyph); }
 
   .brand-text { flex: 1; min-width: 0; }
   .brand-text h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
@@ -214,9 +254,24 @@
   }
   .phrase-main { flex: 1; min-width: 0; }
   .phrase-jp { font-size: 17px; font-weight: 700; }
+  .phrase-trad { font-size: 12.5px; color: var(--ink-2); margin-top: 1px; }
   .phrase-reading { font-size: 12px; color: var(--accent-strong); margin-top: 1px; }
   .phrase-meaning { font-size: 13px; color: var(--ink-2); margin-top: 1px; }
   .phrase-tip { font-size: 11px; color: var(--sub); margin-top: 1px; }
+  .phrase-hanja-line { display: flex; align-items: baseline; gap: 8px; }
+  .glyph-md { font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .phrase-hanja-ko { font-size: 15px; font-weight: 800; }
+  .mini-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 2px;
+    vertical-align: 1px;
+  }
 
   .icon-btn {
     border: 1px solid var(--line);
@@ -287,8 +342,10 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+    white-space: nowrap;
   }
   .util-btn.grow { flex: 1; }
+  .util-btn.sm { padding: 10px 11px; font-size: 12.5px; }
   .util-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
   .util-btn .count {
     background: var(--red);
@@ -341,6 +398,8 @@
   .prompt-wrap { text-align: center; padding: 4px 4px 16px; }
   .prompt-label { font-size: 12px; color: var(--sub); font-weight: 600; margin-bottom: 8px; }
   .jp { font-family: var(--jp); }
+  .zh { font-family: var(--zh); }
+  .han { font-family: var(--glyph); }
   .sentence {
     font-size: 30px;
     font-weight: 800;
@@ -351,6 +410,7 @@
   }
   .reading { font-size: 15px; color: var(--accent-strong); font-weight: 600; margin-top: 8px; }
   .meaning-hint { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  .trad-line { font-size: 16px; color: var(--ink-2); margin-top: 6px; font-weight: 600; }
 
   .speak-btn {
     margin-top: 12px;
@@ -395,6 +455,8 @@
     font-weight: 700;
     padding: 14px 8px;
   }
+  .choices.grid-2 .choice.zh { font-family: var(--zh); }
+  .choices.grid-2 .choice.han { font-family: var(--glyph); font-size: 32px; padding: 14px 8px; }
 
   .blank-sentence { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
   .blank-box {
@@ -480,6 +542,16 @@
     border-radius: 999px;
   }
   .flash-hint { font-size: 12px; color: var(--sub); margin-top: 8px; }
+  .flash-hanja-ko { font-size: 38px; font-weight: 800; line-height: 1.15; }
+  .flash-hanja-eum { font-size: 26px; font-weight: 800; color: var(--accent-strong); line-height: 1.1; }
+  .flash-back-hanja {
+    align-items: stretch;
+    text-align: left;
+    padding: 14px 12px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .flash-back-hanja .flash-tag { text-align: center; }
   .card-tools { display: flex; justify-content: center; }
   .card-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
   .card-nav .ghost { width: auto; flex: 1; margin-top: 0; padding: 12px 10px; font-size: 13.5px; }
@@ -487,6 +559,101 @@
   .dots { display: flex; gap: 5px; flex: 0 0 auto; }
   .dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
   .dots span.on { background: var(--accent); }
+
+  /* ── 한중일 한자 비교 ──────────────────── */
+  .cmp-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 0 8px; }
+  .cmp-ko { font-size: 20px; font-weight: 800; }
+  .cmp-en { font-size: 11px; font-weight: 700; color: var(--sub); }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .diff-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid #edd9b8;
+  }
+  .same-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-hi);
+    color: var(--sub);
+    border: 1px solid var(--line);
+  }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .cmp-tile {
+    border: 1.5px solid var(--line);
+    background: var(--bg-hi);
+    border-radius: 14px;
+    padding: 10px 6px 8px;
+    text-align: center;
+    min-width: 0;
+  }
+  .cmp-tile.is-diff { border-color: #e2c38b; background: #fbf3e3; }
+  .cmp-label { font-size: 11px; font-weight: 700; color: var(--sub); }
+  .cmp-glyph { font-size: 46px; font-weight: 700; line-height: 1.15; margin: 4px 0 2px; }
+  .cmp-sub { font-size: 12px; font-weight: 700; color: var(--accent-strong); overflow-wrap: anywhere; }
+  .cmp-flag { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
+  .cmp-tile.is-diff .cmp-flag { color: var(--amber); font-weight: 700; }
+  .cmp-words { display: grid; gap: 6px; margin-bottom: 8px; }
+  .word-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    font-size: 13px;
+    color: var(--ink-2);
+    background: var(--bg-hi);
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    padding: 8px 10px;
+    line-height: 1.4;
+  }
+  .word-lang { font-size: 11px; font-weight: 800; color: var(--sub); flex: 0 0 auto; }
+  .word-main { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .word-trad { font-size: 13px; color: var(--sub); font-weight: 600; }
+  .word-py { font-size: 12px; font-weight: 700; color: var(--accent-strong); }
+  .word-ko { font-weight: 600; }
+  .mini-speak {
+    margin-left: auto;
+    border: 1px solid #cfe2d6;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .mini-speak:active { transform: scale(.95); }
+  .cmp-note {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .scope-row { display: flex; gap: 6px; margin: 2px 0 10px; }
+  .scope-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    min-height: 34px;
+    cursor: pointer;
+  }
+  .scope-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+  .hanja-big { font-size: 72px; line-height: 1.1; }
+  .ko-big { font-size: 30px; font-weight: 800; line-height: 1.2; }
+  .ko-big-eum { color: var(--accent-strong); }
 
   /* ── 콤보 게임 ─────────────────────────── */
   .combo-intro, .combo-result { text-align: center; padding: 16px 4px 6px; }
@@ -572,6 +739,11 @@
 
   @media (min-width: 420px) {
     .sentence { font-size: 34px; }
+    .hanja-big { font-size: 80px; }
+  }
+  @media (max-width: 350px) {
+    .lang-tab { font-size: 13px; }
+    .cmp-glyph { font-size: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .flash { transition: none; }
@@ -581,9 +753,15 @@
 </head>
 <body>
 <div class="app">
+  <nav class="lang-tabs" id="langTabs" role="tablist" aria-label="공부할 언어 선택">
+    <button type="button" class="lang-tab" role="tab" data-tab="ja" aria-selected="true"><span class="lang-ico jp" aria-hidden="true">あ</span>일본어</button>
+    <button type="button" class="lang-tab" role="tab" data-tab="zh" aria-selected="false"><span class="lang-ico zh" aria-hidden="true">中</span>중국어</button>
+    <button type="button" class="lang-tab" role="tab" data-tab="hanja" aria-selected="false"><span class="lang-ico han" aria-hidden="true">漢</span>한자</button>
+  </nav>
+
   <header>
     <div class="brand-row">
-      <div class="brand-mark jp" aria-hidden="true">あ</div>
+      <div class="brand-mark jp" id="brandMark" aria-hidden="true">あ</div>
       <div class="brand-text">
         <h1 id="appTitle">일본어 매일 5문장</h1>
         <p class="brand-sub" id="appSub">하루 5문장 · 7일이면 첫 회화</p>
@@ -603,22 +781,14 @@
       <div class="phrase-list" id="phraseList"></div>
     </details>
 
-    <nav class="mode-grid" id="modeTabs" aria-label="게임 모드">
-      <button type="button" class="mode-tab" data-mode="quiz"><span class="mode-num">1</span>문장 맞추기</button>
-      <button type="button" class="mode-tab" data-mode="blank"><span class="mode-num">2</span>빈칸 채우기</button>
-      <button type="button" class="mode-tab" data-mode="card"><span class="mode-num">3</span>카드 뒤집기</button>
-      <button type="button" class="mode-tab" data-mode="combo"><span class="mode-num">4</span>콤보 게임</button>
-    </nav>
+    <nav class="mode-grid" id="modeTabs" aria-label="공부 모드"></nav>
 
-    <div class="util-row">
-      <button type="button" class="util-btn grow" id="reviewBtn">오답 복습</button>
-      <button type="button" class="util-btn" id="speedBtn">🔊 듣기 1.0x</button>
-    </div>
+    <div class="util-row" id="utilRow"></div>
 
     <section class="game-card" id="game" aria-live="polite">
       <div class="summary">
         <div class="summary-emoji">⏳</div>
-        <h2 class="summary-title">문장을 불러오는 중…</h2>
+        <h2 class="summary-title">불러오는 중…</h2>
       </div>
     </section>
   </main>
@@ -627,12 +797,12 @@
     <div class="stats-card">
       <div class="stats-row">
         <span id="masteredText">외운 문장 0 / 35</span>
-        <span class="stats-note">맞힌 문장은 자동으로 기록돼요</span>
+        <span class="stats-note" id="masteredNote">맞힌 문장은 자동으로 기록돼요</span>
       </div>
       <div class="mastery-bar"><span id="masteredBar"></span></div>
     </div>
-    <p class="tts-note">🔈 발음 듣기는 폰의 일본어 TTS를 써요. 소리가 안 나오면 Android는 ‘설정 → 언어·입력 → 텍스트 음성 변환’에서 일본어를 받고, iPhone은 ‘설정 → 손쉬운 사용 → 말하기 콘텐츠’에서 일본어를 추가하세요.</p>
-    <button type="button" class="text-btn" id="resetBtn">학습 기록 초기화</button>
+    <p class="tts-note" id="ttsNote">🔈 발음 듣기는 폰의 일본어 TTS를 써요. 소리가 안 나오면 Android는 ‘설정 → 언어·입력 → 텍스트 음성 변환’에서 일본어를 받고, iPhone은 ‘설정 → 손쉬운 사용 → 말하기 콘텐츠’에서 일본어를 추가하세요.</p>
+    <button type="button" class="text-btn" id="resetBtn">일본어 학습 기록 초기화</button>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -641,30 +811,43 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'ja_progress_v1';
-  var DATA_URL = './data/ja.json';
+  var TAB_KEY = 'lang_tab_v1';
   var COMBO_TIME_MS = 60000;
+  var TAB_IDS = ['ja', 'zh', 'hanja'];
 
-  var state = {
-    data: null,
-    sentences: [],
-    days: [],
-    day: 1,
-    todayDay: 1,
-    mode: 'quiz',
-    speed: 1.0,
-    session: null,
-    combo: null
+  var LANGS = {
+    ja: {
+      id: 'ja', label: '일본어', mark: 'あ', kind: 'sentence', scr: 'jp',
+      progressKey: 'ja_progress_v1', dataUrl: './data/ja.json', ttsLang: 'ja-JP',
+      fallbackTitle: '일본어 매일 5문장', fallbackSub: '하루 5문장 · 7일이면 첫 회화',
+      masteredWord: '외운 문장', promptLabel: '이 일본어의 뜻은?',
+      ttsNote: '🔈 발음 듣기는 폰의 일본어 TTS를 써요. 소리가 안 나오면 Android는 ‘설정 → 언어·입력 → 텍스트 음성 변환’에서 일본어를 받고, iPhone은 ‘설정 → 손쉬운 사용 → 말하기 콘텐츠’에서 일본어를 추가하세요.'
+    },
+    zh: {
+      id: 'zh', label: '중국어', mark: '中', kind: 'sentence', scr: 'zh',
+      progressKey: 'zh_progress_v1', dataUrl: './data/zh.json', ttsLang: 'zh-CN',
+      fallbackTitle: '중국어 매일 5문장', fallbackSub: '하루 5문장 · 기억 되살리기 7일',
+      masteredWord: '외운 문장', promptLabel: '이 중국어의 뜻은?',
+      ttsNote: '🔈 발음 듣기는 폰의 중국어 TTS를 써요. 소리가 안 나오면 Android는 ‘설정 → 언어·입력 → 텍스트 음성 변환’에서 중국어(중국 본토)를 받고, iPhone은 ‘설정 → 손쉬운 사용 → 말하기 콘텐츠’에서 중국어를 추가하세요.'
+    },
+    hanja: {
+      id: 'hanja', label: '한자', mark: '漢', kind: 'hanja', scr: 'han',
+      progressKey: 'hanja_progress_v1', dataUrl: './data/hanja.json', ttsLang: '',
+      fallbackTitle: '한중일 한자 비교', fallbackSub: '간체 · 번체 · 한국 · 일본, 한 글자씩 비교하며 익히기',
+      masteredWord: '익힌 한자',
+      ttsNote: '🔈 중국어·일본어 단어 듣기는 폰의 중국어·일본어 TTS를 써요. 소리가 안 나오면 Android는 ‘설정 → 언어·입력 → 텍스트 음성 변환’에서 중국어·일본어 음성을 받고, iPhone은 ‘설정 → 손쉬운 사용 → 말하기 콘텐츠’에서 두 언어를 추가하세요.'
+    }
   };
 
-  var progress = loadProgress();
+  var currentTab = 'ja';
+  var apps = {};
   var toastTimer = null;
 
   function el(id) { return document.getElementById(id); }
 
   /* ── 저장/불러오기 ─────────────────────── */
-  function defaultProgress() {
-    return {
+  function defaultProgress(id) {
+    var p = {
       lastDate: null,
       streak: 0,
       wrongIds: [],
@@ -673,33 +856,63 @@
       bestCombo: 0,
       ttsRate: 1.0
     };
+    if (id === 'zh') p.showTrad = true;
+    return p;
   }
 
-  function loadProgress() {
+  function isNum(x) { return typeof x === 'number' && isFinite(x); }
+
+  function loadProgress(id) {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultProgress();
+      var raw = localStorage.getItem(LANGS[id].progressKey);
+      if (!raw) return defaultProgress(id);
       var p = JSON.parse(raw) || {};
-      var d = defaultProgress();
-      return {
+      var d = defaultProgress(id);
+      var out = {
         lastDate: typeof p.lastDate === 'string' ? p.lastDate : null,
-        streak: typeof p.streak === 'number' && isFinite(p.streak) ? Math.max(0, Math.floor(p.streak)) : 0,
-        wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds.filter(function (x) { return typeof x === 'number'; }) : [],
-        clearedIds: Array.isArray(p.clearedIds) ? p.clearedIds.filter(function (x) { return typeof x === 'number'; }) : [],
-        bestScore: typeof p.bestScore === 'number' && isFinite(p.bestScore) ? Math.max(0, p.bestScore) : 0,
-        bestCombo: typeof p.bestCombo === 'number' && isFinite(p.bestCombo) ? Math.max(0, p.bestCombo) : 0,
+        streak: isNum(p.streak) ? Math.max(0, Math.floor(p.streak)) : 0,
+        wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds.filter(isNum) : [],
+        clearedIds: Array.isArray(p.clearedIds) ? p.clearedIds.filter(isNum) : [],
+        bestScore: isNum(p.bestScore) ? Math.max(0, p.bestScore) : 0,
+        bestCombo: isNum(p.bestCombo) ? Math.max(0, p.bestCombo) : 0,
         ttsRate: p.ttsRate === 0.8 ? 0.8 : d.ttsRate
       };
+      if (id === 'zh') out.showTrad = p.showTrad === false ? false : true;
+      return out;
     } catch (e) {
-      return defaultProgress();
+      return defaultProgress(id);
     }
   }
 
-  function saveProgress() {
+  function saveProgress(app) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      localStorage.setItem(app.cfg.progressKey, JSON.stringify(app.progress));
     } catch (e) { /* 저장 공간을 쓸 수 없어도 학습은 계속돼요 */ }
   }
+
+  function createApp(id) {
+    return {
+      id: id,
+      cfg: LANGS[id],
+      data: null,
+      loaded: false,
+      loading: false,
+      failed: false,
+      loadPromise: null,
+      items: [],
+      days: [],
+      day: 1,
+      todayDay: 1,
+      mode: LANGS[id].kind === 'hanja' ? 'compare' : 'quiz',
+      speed: 1.0,
+      session: null,
+      combo: null,
+      scopeAll: false,
+      progress: loadProgress(id)
+    };
+  }
+
+  function currentApp() { return apps[currentTab]; }
 
   /* ── 날짜와 연속 학습일 ─────────────────── */
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -717,26 +930,29 @@
     return (doy0 % 7) + 1;
   }
 
-  function markStudied() {
+  function markStudied(app) {
     var now = new Date();
     var today = dateKey(now);
-    if (progress.lastDate === today) return;
+    var p = app.progress;
+    if (p.lastDate === today) return;
     var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    progress.streak = (progress.lastDate === dateKey(yesterday)) ? (progress.streak + 1) : 1;
-    progress.lastDate = today;
-    saveProgress();
-    refreshUi();
+    p.streak = (p.lastDate === dateKey(yesterday)) ? (p.streak + 1) : 1;
+    p.lastDate = today;
+    saveProgress(app);
+    refreshUi(app);
   }
 
-  function recordCorrect(id) {
-    progress.wrongIds = progress.wrongIds.filter(function (x) { return x !== id; });
-    if (progress.clearedIds.indexOf(id) === -1) progress.clearedIds.push(id);
-    saveProgress();
+  function recordCorrect(app, id) {
+    var p = app.progress;
+    p.wrongIds = p.wrongIds.filter(function (x) { return x !== id; });
+    if (p.clearedIds.indexOf(id) === -1) p.clearedIds.push(id);
+    saveProgress(app);
   }
 
-  function recordWrong(id) {
-    if (progress.wrongIds.indexOf(id) === -1) progress.wrongIds.push(id);
-    saveProgress();
+  function recordWrong(app, id) {
+    var p = app.progress;
+    if (p.wrongIds.indexOf(id) === -1) p.wrongIds.push(id);
+    saveProgress(app);
   }
 
   /* ── 작은 도구들 ───────────────────────── */
@@ -766,63 +982,81 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
-  function sentencesOfDay(day) {
-    return state.sentences.filter(function (s) { return s.day === day; });
+  function itemsOfDay(app, day) {
+    return app.items.filter(function (s) { return s.day === day; });
   }
 
-  function sentenceById(id) {
-    for (var i = 0; i < state.sentences.length; i++) {
-      if (state.sentences[i].id === id) return state.sentences[i];
+  function itemById(app, id) {
+    for (var i = 0; i < app.items.length; i++) {
+      if (app.items[i].id === id) return app.items[i];
     }
     return null;
   }
 
-  function dayMeta(day) {
-    for (var i = 0; i < state.days.length; i++) {
-      if (state.days[i].day === day) return state.days[i];
+  function dayMeta(app, day) {
+    for (var i = 0; i < app.days.length; i++) {
+      if (app.days[i].day === day) return app.days[i];
     }
     return { day: day, title: '', theme: '' };
   }
 
   /* ── 발음 듣기 (브라우저 TTS) ──────────── */
   var tts = (function () {
-    var supported = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
-    var voice = null;
+    var supported = ('speechSynthesis' in window) && !!window.speechSynthesis &&
+                    ('SpeechSynthesisUtterance' in window) && !!window.SpeechSynthesisUtterance;
+    var voices = [];
 
-    function pickVoice() {
+    function refresh() {
       if (!supported) return;
-      var voices = window.speechSynthesis.getVoices() || [];
-      var ja = voices.filter(function (v) { return /^ja([-_]|$)/i.test(v.lang); });
-      if (!ja.length) {
-        ja = voices.filter(function (v) { return /japan/i.test(v.name) || /日本語/.test(v.name); });
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+    }
+
+    function pickVoice(lang) {
+      refresh();
+      var target = String(lang || '').toLowerCase();
+      var prefix = target.split('-')[0];
+      var exact = [], loose = [], named = [];
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        var vl = String(v.lang || '').toLowerCase().replace('_', '-');
+        var nm = String(v.name || '');
+        if (vl === target) exact.push(v);
+        else if (vl.indexOf(prefix) === 0) loose.push(v);
+        else if (prefix === 'ja' && (/japan|日本語/i.test(nm))) named.push(v);
+        else if (prefix === 'zh' && (/chinese|中文|普通话|國語|国语/i.test(nm))) named.push(v);
       }
-      if (!ja.length) { voice = null; return; }
-      for (var i = 0; i < ja.length; i++) {
-        if (ja[i].default) { voice = ja[i]; return; }
+      var pool = exact.length ? exact : (loose.length ? loose : named);
+      if (!pool.length) return null;
+      for (var j = 0; j < pool.length; j++) {
+        if (pool[j].default) return pool[j];
       }
-      voice = ja[0];
+      return pool[0];
     }
 
     if (supported) {
-      pickVoice();
-      if (typeof window.speechSynthesis.addEventListener === 'function') {
-        window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
-      } else {
-        window.speechSynthesis.onvoiceschanged = pickVoice;
-      }
+      refresh();
+      try {
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', refresh);
+        } else {
+          window.speechSynthesis.onvoiceschanged = refresh;
+        }
+      } catch (e) { /* 무시 */ }
     }
 
-    function speak(text) {
+    function speak(text, lang, rate) {
       if (!supported) {
         toast('이 브라우저에서는 소리 듣기를 지원하지 않아요.');
         return;
       }
+      if (!lang) return;
       try {
         window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ja-JP';
-        u.rate = state.speed;
-        if (voice) u.voice = voice;
+        var u = new SpeechSynthesisUtterance(String(text));
+        u.lang = lang;
+        u.rate = rate || 1.0;
+        var v = pickVoice(lang);
+        if (v) u.voice = v;
         window.speechSynthesis.speak(u);
       } catch (e) {
         toast('소리를 재생하지 못했어요.');
@@ -832,12 +1066,403 @@
     return { supported: supported, speak: speak };
   })();
 
-  /* ── 퀴즈 보기 자동 생성 (#157 기준) ─────
+  /* ── 데이터 불러오기 ───────────────────── */
+  function validateData(app, data) {
+    var listKey = app.cfg.kind === 'hanja' ? 'characters' : 'sentences';
+    if (!data || !Array.isArray(data.days) || !Array.isArray(data[listKey]) || !data[listKey].length) {
+      throw new Error('데이터 형식 오류');
+    }
+    var list = data[listKey];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it || typeof it.id !== 'number' || typeof it.day !== 'number') throw new Error('데이터 형식 오류');
+      if (app.cfg.kind === 'hanja') {
+        if (typeof it.simp !== 'string' || typeof it.trad !== 'string' || typeof it.jp !== 'string' || typeof it.ko !== 'string') throw new Error('데이터 형식 오류');
+      } else {
+        if (typeof it.sentence !== 'string' || typeof it.reading !== 'string' || typeof it.meaning !== 'string') throw new Error('데이터 형식 오류');
+      }
+    }
+    return listKey;
+  }
+
+  function loadData(app) {
+    if (app.loaded) return Promise.resolve(app.data);
+    if (app.loadPromise) return app.loadPromise;
+    app.loading = true;
+    app.failed = false;
+    app.loadPromise = fetch(app.cfg.dataUrl).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      var listKey = validateData(app, data);
+      app.data = data;
+      app.items = data[listKey].slice().sort(function (a, b) { return a.id - b.id; });
+      app.days = data.days.slice().sort(function (a, b) { return a.day - b.day; });
+      if (!app.days.length) {
+        for (var d = 1; d <= 7; d++) app.days.push({ day: d, title: 'Day ' + d, theme: '' });
+      }
+      app.loaded = true;
+      app.loading = false;
+      app.loadPromise = null;
+      return data;
+    }).catch(function (err) {
+      app.loading = false;
+      app.failed = true;
+      app.loadPromise = null;
+      throw err;
+    });
+    return app.loadPromise;
+  }
+
+  function ensureLoaded(app) {
+    loadData(app).then(function () {
+      if (currentApp() !== app) return;
+      applyHeader(app);
+      renderTabContent(app);
+    }).catch(function () {
+      if (currentApp() !== app) return;
+      showLoadError(app);
+    });
+  }
+
+  /* ── 헤더와 탭 ─────────────────────────── */
+  function updateLangTabs() {
+    var tabs = document.querySelectorAll('#langTabs .lang-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === currentTab;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
+  function applyHeader(app) {
+    var title = (app.data && app.data.title) ? app.data.title : app.cfg.fallbackTitle;
+    var sub = (app.data && app.data.subtitle) ? app.data.subtitle : app.cfg.fallbackSub;
+    el('brandMark').textContent = app.cfg.mark;
+    el('brandMark').className = 'brand-mark ' + app.cfg.scr;
+    el('appTitle').textContent = title;
+    el('appSub').textContent = sub;
+    document.title = title;
+    el('ttsNote').textContent = app.cfg.ttsNote;
+    el('resetBtn').textContent = app.cfg.label + ' 학습 기록 초기화';
+  }
+
+  function renderControls(app) {
+    var kind = app.cfg.kind;
+    var grid = el('modeTabs');
+    var util = el('utilRow');
+    if (kind === 'hanja') {
+      grid.innerHTML =
+        '<button type="button" class="mode-tab" data-mode="compare"><span class="mode-num">1</span>비교 카드</button>' +
+        '<button type="button" class="mode-tab" data-mode="koquiz"><span class="mode-num">2</span>훈·음 맞추기</button>' +
+        '<button type="button" class="mode-tab" data-mode="shapequiz"><span class="mode-num">3</span>모양 맞추기</button>' +
+        '<button type="button" class="mode-tab" data-mode="card"><span class="mode-num">4</span>카드 뒤집기</button>';
+      util.innerHTML = '<button type="button" class="util-btn grow" id="reviewBtn">오답 복습</button>';
+    } else {
+      grid.innerHTML =
+        '<button type="button" class="mode-tab" data-mode="quiz"><span class="mode-num">1</span>문장 맞추기</button>' +
+        '<button type="button" class="mode-tab" data-mode="blank"><span class="mode-num">2</span>빈칸 채우기</button>' +
+        '<button type="button" class="mode-tab" data-mode="card"><span class="mode-num">3</span>카드 뒤집기</button>' +
+        '<button type="button" class="mode-tab" data-mode="combo"><span class="mode-num">4</span>콤보 게임</button>';
+      util.innerHTML = '<button type="button" class="util-btn grow" id="reviewBtn">오답 복습</button>' +
+        (app.id === 'zh' ? '<button type="button" class="util-btn sm" id="tradBtn" aria-pressed="true">繁 번체 ON</button>' : '') +
+        '<button type="button" class="util-btn sm" id="speedBtn">🔊 듣기 1.0x</button>';
+    }
+
+    var tabs = grid.querySelectorAll('.mode-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { openMode(app, btn.getAttribute('data-mode')); });
+      })(tabs[i]);
+    }
+
+    el('reviewBtn').addEventListener('click', function () { openMode(app, 'review'); });
+
+    if (el('speedBtn')) {
+      el('speedBtn').addEventListener('click', function () {
+        app.speed = (app.speed === 1.0) ? 0.8 : 1.0;
+        app.progress.ttsRate = app.speed;
+        saveProgress(app);
+        refreshUi(app);
+        toast('듣기 속도를 ' + app.speed.toFixed(1) + '배로 바꿨어요.');
+      });
+    }
+
+    if (el('tradBtn')) {
+      el('tradBtn').addEventListener('click', function () {
+        app.progress.showTrad = !app.progress.showTrad;
+        saveProgress(app);
+        refreshUi(app);
+        toast(app.progress.showTrad ? '번체를 함께 보여 줄게요.' : '간체만 보여 줄게요.');
+        renderPhraseList(app);
+        rerender(app);
+      });
+    }
+  }
+
+  function rerender(app) {
+    if (app !== currentApp() || !app.session) return;
+    var t = app.session.type;
+    if (t === 'quiz' || t === 'review') renderChoiceQuestion(app);
+    else if (t === 'blank') renderBlankQuestion(app);
+    else if (t === 'card') renderCard(app);
+    else if (t === 'compare') renderCompare(app);
+    else if (t === 'hquiz') renderHanjaQuestion(app);
+    else if (t === 'hcard') renderHanjaCard(app);
+  }
+
+  function refreshUi(app) {
+    if (!app || app !== currentApp()) return;
+    var pd = app.progress;
+    var streakEl = el('streakBadge');
+    if (pd.streak > 0) {
+      streakEl.textContent = '🔥 연속 ' + pd.streak + '일';
+      streakEl.classList.add('active');
+    } else {
+      streakEl.textContent = '오늘부터 시작';
+      streakEl.classList.remove('active');
+    }
+
+    var mastered = pd.clearedIds.length;
+    var total = app.items.length || 35;
+    el('masteredText').textContent = app.cfg.masteredWord + ' ' + mastered + ' / ' + total;
+    el('masteredNote').textContent = app.cfg.kind === 'hanja' ? '맞힌 한자는 자동으로 기록돼요' : '맞힌 문장은 자동으로 기록돼요';
+    el('masteredBar').style.width = Math.min(100, Math.round(mastered / Math.max(1, total) * 100)) + '%';
+
+    var revBtn = el('reviewBtn');
+    if (revBtn) {
+      var n = pd.wrongIds.length;
+      revBtn.innerHTML = '오답 복습' + (n ? ' <span class="count">' + n + '</span>' : '');
+      revBtn.classList.toggle('active', app.mode === 'review');
+    }
+    var spBtn = el('speedBtn');
+    if (spBtn) spBtn.textContent = '🔊 듣기 ' + app.speed.toFixed(1) + 'x';
+    var trBtn = el('tradBtn');
+    if (trBtn) {
+      trBtn.textContent = '繁 번체 ' + (pd.showTrad ? 'ON' : 'OFF');
+      trBtn.classList.toggle('active', !!pd.showTrad);
+      trBtn.setAttribute('aria-pressed', pd.showTrad ? 'true' : 'false');
+    }
+    var tabs = document.querySelectorAll('#modeTabs .mode-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-mode') === app.mode;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function switchTab(id) {
+    if (!apps[id]) return;
+    var prev = currentApp();
+    if (prev && prev !== apps[id]) {
+      stopCombo(prev);
+      prev.session = null;
+    }
+    currentTab = id;
+    try { localStorage.setItem(TAB_KEY, id); } catch (e) { /* 무시 */ }
+
+    var app = apps[id];
+    updateLangTabs();
+    applyHeader(app);
+    renderControls(app);
+    refreshUi(app);
+
+    if (!app.loaded) {
+      el('dayTabs').innerHTML = '';
+      el('dayTitle').textContent = '';
+      el('daySub').textContent = '';
+      el('phraseList').innerHTML = '';
+      renderPhrasesHeader(app);
+      if (app.failed) { showLoadError(app); return; }
+      renderLoading();
+      ensureLoaded(app);
+      return;
+    }
+    renderTabContent(app);
+  }
+
+  function renderLoading() {
+    el('game').innerHTML =
+      '<div class="summary">' +
+        '<div class="summary-emoji">⏳</div>' +
+        '<h2 class="summary-title">불러오는 중…</h2>' +
+      '</div>';
+  }
+
+  function showLoadError(app) {
+    el('game').innerHTML =
+      '<div class="summary">' +
+        '<div class="summary-emoji">📡</div>' +
+        '<h2 class="summary-title">' + (app.cfg.kind === 'hanja' ? '한자를' : '문장을') + ' 불러오지 못했어요</h2>' +
+        '<p class="summary-sub">인터넷 연결을 확인한 뒤 다시 시도해 주세요.<br>처음에는 인터넷 주소로 한 번 열어야 내용이 저장돼요.</p>' +
+        '<div class="summary-actions">' +
+          '<button type="button" class="primary" id="reloadBtn">다시 불러오기</button>' +
+        '</div>' +
+      '</div>';
+    el('reloadBtn').addEventListener('click', function () { retryLoad(app); });
+  }
+
+  function retryLoad(app) {
+    app.failed = false;
+    app.loadPromise = null;
+    renderLoading();
+    ensureLoaded(app);
+  }
+
+  function renderTabContent(app) {
+    renderDayTabs(app);
+    refreshUi(app);
+    openMode(app, app.mode);
+  }
+
+  /* ── Day 탭과 미리 보기 ────────────────── */
+  function renderPhrasesHeader(app) {
+    var count = app.loaded ? itemsOfDay(app, app.day).length : 5;
+    if (app.cfg.kind === 'hanja') {
+      el('phrasesSummary').innerHTML = 'Day ' + app.day + ' 한자 미리 보기 <span class="summary-hint">' + count + '자 · 네 가지 모양</span>';
+    } else {
+      el('phrasesSummary').innerHTML = 'Day ' + app.day + ' 문장 미리 보기 <span class="summary-hint">' + count + '문장 · 발음 듣기</span>';
+    }
+  }
+
+  function renderDayTabs(app) {
+    var wrap = el('dayTabs');
+    wrap.innerHTML = '';
+    app.days.forEach(function (d) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-tab' + (d.day === app.day ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', d.day === app.day ? 'true' : 'false');
+      btn.textContent = 'Day ' + d.day;
+      if (d.day === app.todayDay) {
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.title = '오늘';
+        btn.appendChild(dot);
+      }
+      btn.addEventListener('click', function () { selectDay(app, d.day); });
+      wrap.appendChild(btn);
+    });
+
+    var meta = dayMeta(app, app.day);
+    var titleHtml = 'Day ' + app.day + ' · ' + esc(meta.title || '');
+    if (app.day === app.todayDay) {
+      titleHtml += ' <span class="chip">오늘</span>';
+    } else {
+      titleHtml += ' <button type="button" class="link-btn" id="backTodayBtn">오늘(Day ' + app.todayDay + ')로</button>';
+    }
+    el('dayTitle').innerHTML = titleHtml;
+    el('daySub').textContent = meta.theme || '';
+    var back = el('backTodayBtn');
+    if (back) back.addEventListener('click', function () { selectDay(app, app.todayDay); });
+
+    renderPhrasesHeader(app);
+    renderPhraseList(app);
+
+    var active = wrap.querySelector('.day-tab.active');
+    if (active && active.scrollIntoView) {
+      try { active.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  function renderPhraseList(app) {
+    var list = el('phraseList');
+    list.innerHTML = '';
+    var today = itemsOfDay(app, app.day);
+    if (app.cfg.kind === 'hanja') {
+      today.forEach(function (c, i) {
+        var row = document.createElement('div');
+        row.className = 'phrase-row';
+        var d = hanjaDiff(c);
+        row.innerHTML =
+          '<div class="phrase-num">' + (i + 1) + '</div>' +
+          '<div class="phrase-main">' +
+            '<div class="phrase-hanja-line"><span class="han glyph-md">' + esc(c.trad) + '</span>' +
+              '<span class="phrase-hanja-ko">' + esc(c.ko) + '</span></div>' +
+            '<div class="phrase-meaning">중국 간체 <span class="zh">' + esc(c.simp) + '</span> · 일본 <span class="jp">' + esc(c.jp) + '</span>' +
+              (d.zhDiff ? ' <span class="mini-tag">간체≠번체</span>' : '') +
+              (d.jpDiff ? ' <span class="mini-tag">일본≠한국</span>' : '') + '</div>' +
+            '<div class="phrase-tip">💡 ' + esc(c.note) + '</div>' +
+          '</div>';
+        list.appendChild(row);
+      });
+      return;
+    }
+    var scr = app.cfg.scr;
+    today.forEach(function (s, i) {
+      var row = document.createElement('div');
+      row.className = 'phrase-row';
+      var tradHtml = '';
+      if (app.id === 'zh' && app.progress.showTrad && s.traditional && s.traditional !== s.sentence) {
+        tradHtml = '<div class="phrase-trad">繁 <span class="zh">' + esc(s.traditional) + '</span></div>';
+      }
+      row.innerHTML =
+        '<div class="phrase-num">' + (i + 1) + '</div>' +
+        '<div class="phrase-main">' +
+          '<div class="' + scr + ' phrase-jp">' + esc(s.sentence) + '</div>' +
+          tradHtml +
+          '<div class="phrase-reading">' + esc(s.reading) + '</div>' +
+          '<div class="phrase-meaning">' + esc(s.meaning) + '</div>' +
+          '<div class="phrase-tip">💡 ' + esc(s.tip) + '</div>' +
+        '</div>';
+      var sp = document.createElement('button');
+      sp.type = 'button';
+      sp.className = 'icon-btn';
+      sp.setAttribute('aria-label', '발음 듣기');
+      sp.textContent = '🔊';
+      sp.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        tts.speak(s.sentence, app.cfg.ttsLang, app.speed);
+      });
+      row.appendChild(sp);
+      list.appendChild(row);
+    });
+  }
+
+  function selectDay(app, day) {
+    if (day === app.day) return;
+    app.day = day;
+    renderDayTabs(app);
+    if (app.mode === 'review') {
+      refreshUi(app);
+      return;
+    }
+    openMode(app, app.mode);
+  }
+
+  /* ── 모드 열기 ─────────────────────────── */
+  function openMode(app, mode) {
+    stopCombo(app);
+    app.mode = mode;
+    app.session = null;
+    refreshUi(app);
+    if (!app.loaded || !app.items.length) return;
+
+    if (app.cfg.kind === 'hanja') {
+      if (mode === 'compare') startCompare(app);
+      else if (mode === 'koquiz') startHanjaQuiz(app, 'koquiz');
+      else if (mode === 'shapequiz') startHanjaQuiz(app, 'shapequiz');
+      else if (mode === 'card') startHanjaCard(app);
+      else if (mode === 'review') startHanjaQuiz(app, 'review');
+      else startCompare(app);
+      return;
+    }
+
+    if (mode === 'quiz') startChoiceSession(app, 'quiz');
+    else if (mode === 'review') startChoiceSession(app, 'review');
+    else if (mode === 'blank') startBlank(app);
+    else if (mode === 'card') startCards(app);
+    else if (mode === 'combo') showComboIntro(app);
+    else startChoiceSession(app, 'quiz');
+  }
+
+  /* ── 문장 퀴즈 보기 자동 생성 (#157 기준) ──
    * 1) 같은 day의 나머지 4문장 meaning을 우선 사용해 3개를 무작위 추출
    * 2) 정답과 meaning이 같거나 중복되는 후보는 제외, 부족하면 전체 35문장에서 보충
    * 3) 정답 포함 4개 보기는 매 출제·재출제마다 shuffle
    */
-  function buildMeaningChoices(sentence) {
+  function buildMeaningChoices(app, sentence) {
     var correct = sentence.meaning;
     var seen = {};
     seen[correct] = true;
@@ -854,11 +1479,11 @@
       }
     }
 
-    take(state.sentences.filter(function (s) {
+    take(app.items.filter(function (s) {
       return s.day === sentence.day && s.id !== sentence.id;
     }));
     if (picked.length < 3) {
-      take(state.sentences.filter(function (s) {
+      take(app.items.filter(function (s) {
         return s.day !== sentence.day && s.id !== sentence.id;
       }));
     }
@@ -867,150 +1492,32 @@
     return shuffle([correct].concat(picked));
   }
 
-  /* ── 화면 공통 갱신 ─────────────────────── */
-  function refreshUi() {
-    var streakEl = el('streakBadge');
-    if (progress.streak > 0) {
-      streakEl.textContent = '🔥 연속 ' + progress.streak + '일';
-      streakEl.classList.add('active');
-    } else {
-      streakEl.textContent = '오늘부터 시작';
-      streakEl.classList.remove('active');
-    }
-
-    var mastered = progress.clearedIds.length;
-    var total = state.sentences.length || 35;
-    el('masteredText').textContent = '외운 문장 ' + mastered + ' / ' + total;
-    el('masteredBar').style.width = Math.min(100, Math.round(mastered / total * 100)) + '%';
-
-    var n = progress.wrongIds.length;
-    el('reviewBtn').innerHTML = '오답 복습' + (n ? ' <span class="count">' + n + '</span>' : '');
-    el('reviewBtn').classList.toggle('active', state.mode === 'review');
-
-    el('speedBtn').textContent = '🔊 듣기 ' + state.speed.toFixed(1) + 'x';
-
-    var tabs = document.querySelectorAll('.mode-tab');
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-mode') === state.mode;
-      tabs[i].classList.toggle('active', on);
-      tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
-
-  function renderDayTabs() {
-    var wrap = el('dayTabs');
-    wrap.innerHTML = '';
-    state.days.forEach(function (d) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day-tab' + (d.day === state.day ? ' active' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', d.day === state.day ? 'true' : 'false');
-      btn.innerHTML = 'Day ' + d.day + (d.day === state.todayDay ? '<span class="dot" title="오늘"></span>' : '');
-      btn.addEventListener('click', function () { selectDay(d.day); });
-      wrap.appendChild(btn);
-    });
-
-    var meta = dayMeta(state.day);
-    el('dayTitle').innerHTML = 'Day ' + state.day + ' · ' + esc(meta.title || '') +
-      (state.day === state.todayDay
-        ? ' <span class="chip">오늘</span>'
-        : ' <button type="button" class="link-btn" id="backTodayBtn">오늘(Day ' + state.todayDay + ')로</button>');
-    el('daySub').textContent = meta.theme || '';
-    var back = el('backTodayBtn');
-    if (back) back.addEventListener('click', function () { selectDay(state.todayDay); });
-
-    var count = sentencesOfDay(state.day).length;
-    el('phrasesSummary').innerHTML = 'Day ' + state.day + ' 문장 미리 보기 <span class="summary-hint">' + count + '문장 · 발음 듣기</span>';
-    renderPhraseList();
-
-    var active = wrap.querySelector('.day-tab.active');
-    if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* 무시 */ }
-    }
-  }
-
-  function renderPhraseList() {
-    var list = el('phraseList');
-    list.innerHTML = '';
-    sentencesOfDay(state.day).forEach(function (s, i) {
-      var row = document.createElement('div');
-      row.className = 'phrase-row';
-      row.innerHTML =
-        '<div class="phrase-num">' + (i + 1) + '</div>' +
-        '<div class="phrase-main">' +
-          '<div class="jp phrase-jp">' + esc(s.sentence) + '</div>' +
-          '<div class="phrase-reading">' + esc(s.reading) + '</div>' +
-          '<div class="phrase-meaning">' + esc(s.meaning) + '</div>' +
-          '<div class="phrase-tip">💡 ' + esc(s.tip) + '</div>' +
-        '</div>';
-      var sp = document.createElement('button');
-      sp.type = 'button';
-      sp.className = 'icon-btn';
-      sp.setAttribute('aria-label', '발음 듣기');
-      sp.textContent = '🔊';
-      sp.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        tts.speak(s.sentence);
-      });
-      row.appendChild(sp);
-      list.appendChild(row);
-    });
-  }
-
-  function selectDay(day) {
-    if (day === state.day) return;
-    state.day = day;
-    renderDayTabs();
-    if (state.mode === 'review') {
-      refreshUi();
-      return;
-    }
-    openMode(state.mode);
-  }
-
-  /* ── 모드 열기 ─────────────────────────── */
-  function openMode(mode) {
-    stopCombo();
-    state.mode = mode;
-    state.session = null;
-    refreshUi();
-    if (!state.sentences.length) return;
-
-    if (mode === 'quiz') startChoiceSession('quiz');
-    else if (mode === 'review') startChoiceSession('review');
-    else if (mode === 'blank') startBlank();
-    else if (mode === 'card') startCards();
-    else if (mode === 'combo') showComboIntro();
-  }
-
-  /* ── ① 4지선다 / 오답 복습 ─────────────── */
-  function newChoiceQuestion(s) {
+  function newChoiceQuestion(app, s) {
     return {
       sentence: s,
-      choices: buildMeaningChoices(s),
+      choices: buildMeaningChoices(app, s),
       picked: null,
       checked: false,
       correct: false
     };
   }
 
-  function startChoiceSession(type) {
+  function startChoiceSession(app, type) {
     var pool;
     if (type === 'review') {
-      pool = shuffle(progress.wrongIds.map(sentenceById).filter(function (s) { return !!s; }));
+      pool = shuffle(app.progress.wrongIds.map(function (id) { return itemById(app, id); }).filter(function (s) { return !!s; }));
       if (!pool.length) {
-        renderReviewEmpty();
+        renderReviewEmpty(app);
         return;
       }
     } else {
-      pool = shuffle(sentencesOfDay(state.day).slice());
+      pool = shuffle(itemsOfDay(app, app.day).slice());
     }
-    state.session = { type: type, pool: pool, idx: 0, correct: 0, q: null };
-    renderChoiceQuestion();
+    app.session = { type: type, pool: pool, idx: 0, correct: 0, q: null };
+    renderChoiceQuestion(app);
   }
 
-  function renderReviewEmpty() {
+  function renderReviewEmpty(app) {
     el('game').innerHTML =
       '<div class="summary">' +
         '<div class="summary-emoji">✨</div>' +
@@ -1020,29 +1527,35 @@
           '<button type="button" class="primary" id="reviewToQuiz">문장 맞추기 하러 가기</button>' +
         '</div>' +
       '</div>';
-    el('reviewToQuiz').addEventListener('click', function () { openMode('quiz'); });
+    el('reviewToQuiz').addEventListener('click', function () { openMode(app, 'quiz'); });
   }
 
-  function renderChoiceQuestion() {
-    var sess = state.session;
+  function renderChoiceQuestion(app) {
+    var sess = app.session;
     if (!sess) return;
     var game = el('game');
     var total = sess.pool.length;
-    if (sess.idx >= total) { renderChoiceSummary(sess); return; }
+    if (sess.idx >= total) { renderChoiceSummary(app, sess); return; }
 
     var s = sess.pool[sess.idx];
-    if (!sess.q || sess.q.sentence.id !== s.id) sess.q = newChoiceQuestion(s);
+    if (!sess.q || sess.q.sentence.id !== s.id) sess.q = newChoiceQuestion(app, s);
     var q = sess.q;
     var doneCount = sess.idx + (q.checked ? 1 : 0);
     var pct = total ? Math.round(doneCount / total * 100) : 0;
-    var meta = dayMeta(s.day);
+    var meta = dayMeta(app, s.day);
+    var scr = app.cfg.scr;
+    var tradHtml = '';
+    if (app.id === 'zh' && app.progress.showTrad && s.traditional && s.traditional !== s.sentence) {
+      tradHtml = '<div class="trad-line">繁 <span class="zh">' + esc(s.traditional) + '</span></div>';
+    }
 
     var html = '';
     html += '<div class="q-top"><span>Q ' + (sess.idx + 1) + ' / ' + total + '</span><span>Day ' + s.day + ' · ' + esc(meta.title || '') + '</span></div>';
     html += '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     html += '<div class="prompt-wrap">';
-    html += '<div class="prompt-label">' + (sess.type === 'review' ? '오답 복습 · 이 일본어의 뜻은?' : '이 일본어의 뜻은?') + '</div>';
-    html += '<div class="jp sentence">' + esc(s.sentence) + '</div>';
+    html += '<div class="prompt-label">' + (sess.type === 'review' ? '오답 복습 · ' : '') + esc(app.cfg.promptLabel) + '</div>';
+    html += '<div class="' + scr + ' sentence">' + esc(s.sentence) + '</div>';
+    html += tradHtml;
     html += '<div class="reading">' + esc(s.reading) + '</div>';
     html += '<button type="button" class="speak-btn" id="speakBtn">🔊 발음 듣기</button>';
     html += '</div>';
@@ -1067,22 +1580,22 @@
     }
 
     game.innerHTML = html;
-    el('speakBtn').addEventListener('click', function () { tts.speak(s.sentence); });
+    el('speakBtn').addEventListener('click', function () { tts.speak(s.sentence, app.cfg.ttsLang, app.speed); });
 
     if (!q.checked) {
       el('choices').addEventListener('click', function (ev) {
         var btn = ev.target.closest ? ev.target.closest('.choice') : null;
         if (!btn) return;
-        answerChoice(parseInt(btn.getAttribute('data-idx'), 10));
+        answerChoice(app, parseInt(btn.getAttribute('data-idx'), 10));
       });
     } else {
-      el('nextBtn').addEventListener('click', nextChoiceQuestion);
+      el('nextBtn').addEventListener('click', function () { nextChoiceQuestion(app); });
     }
   }
 
-  function answerChoice(idx) {
-    var sess = state.session;
-    if (!sess || sess.type === 'blank' || !sess.q || sess.q.checked) return;
+  function answerChoice(app, idx) {
+    var sess = app.session;
+    if (!sess || !sess.q || sess.q.checked) return;
     var q = sess.q;
     var picked = q.choices[idx];
     if (typeof picked !== 'string') return;
@@ -1092,27 +1605,30 @@
     q.checked = true;
     q.correct = (picked === s.meaning);
 
-    markStudied();
+    markStudied(app);
     if (q.correct) {
       sess.correct++;
-      recordCorrect(s.id);
+      recordCorrect(app, s.id);
     } else {
-      recordWrong(s.id);
+      recordWrong(app, s.id);
     }
-    refreshUi();
-    renderChoiceQuestion();
+    refreshUi(app);
+    renderChoiceQuestion(app);
   }
 
-  function nextChoiceQuestion() {
-    var sess = state.session;
+  function nextChoiceQuestion(app) {
+    var sess = app.session;
     if (!sess) return;
     sess.idx++;
     sess.q = null;
-    renderChoiceQuestion();
+    renderChoiceQuestion(app);
   }
 
   /* ── ② 빈칸 채우기 ─────────────────────── */
-  function makeBlank(s) {
+  function makeBlank(app, s) {
+    if (s.blank && typeof s.blank.head === 'string' && typeof s.blank.answer === 'string' && s.blank.answer.length) {
+      return { head: s.blank.head, answer: s.blank.answer };
+    }
     var text = s.sentence;
     var len = Math.min(3, Math.max(1, Math.ceil(text.length / 3)));
     var headLen = text.length - len;
@@ -1122,8 +1638,15 @@
     return { head: text.slice(0, headLen), answer: text.slice(headLen) };
   }
 
-  function buildBlankChoices(s) {
-    var blank = makeBlank(s);
+  function fallbackPool(app) {
+    if (app.id === 'zh') {
+      return '的一是不了人我在有他这为之大来以个中上们到说国和地也子时道出而要于就下得可你年生自会那后能对着事其里所去行过家十用发天如然作方成者多日都三小军二无同么经法当起与好看学进种将还分此心前面又定见只主没公从';
+    }
+    return 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';
+  }
+
+  function buildBlankChoices(app, s) {
+    var blank = makeBlank(app, s);
     var correct = blank.answer;
     var len = correct.length;
     var chosen = [correct];
@@ -1150,14 +1673,14 @@
       }
     }
 
-    collect(state.sentences.filter(function (x) { return x.day === s.day && x.id !== s.id; }));
-    if (chosen.length < 4) collect(state.sentences.filter(function (x) { return x.day !== s.day; }));
+    collect(app.items.filter(function (x) { return x.day === s.day && x.id !== s.id; }));
+    if (chosen.length < 4) collect(app.items.filter(function (x) { return x.day !== s.day; }));
 
-    var kana = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';
+    var pool = fallbackPool(app);
     var guard = 0;
     while (chosen.length < 4 && guard < 60) {
       guard++;
-      var cand2 = correct.slice(0, len - 1) + kana.charAt(Math.floor(Math.random() * kana.length));
+      var cand2 = correct.slice(0, len - 1) + pool.charAt(Math.floor(Math.random() * pool.length));
       if (!seen[cand2]) {
         seen[cand2] = true;
         chosen.push(cand2);
@@ -1167,8 +1690,8 @@
     return { blank: blank, choices: shuffle(chosen) };
   }
 
-  function newBlankQuestion(s) {
-    var built = buildBlankChoices(s);
+  function newBlankQuestion(app, s) {
+    var built = buildBlankChoices(app, s);
     return {
       sentence: s,
       blank: built.blank,
@@ -1179,30 +1702,35 @@
     };
   }
 
-  function startBlank() {
-    state.session = {
+  function startBlank(app) {
+    app.session = {
       type: 'blank',
-      pool: shuffle(sentencesOfDay(state.day).slice()),
+      pool: shuffle(itemsOfDay(app, app.day).slice()),
       idx: 0,
       correct: 0,
       q: null
     };
-    renderBlankQuestion();
+    renderBlankQuestion(app);
   }
 
-  function renderBlankQuestion() {
-    var sess = state.session;
+  function renderBlankQuestion(app) {
+    var sess = app.session;
     if (!sess) return;
     var game = el('game');
     var total = sess.pool.length;
-    if (sess.idx >= total) { renderChoiceSummary(sess); return; }
+    if (sess.idx >= total) { renderChoiceSummary(app, sess); return; }
 
     var s = sess.pool[sess.idx];
-    if (!sess.q || sess.q.sentence.id !== s.id) sess.q = newBlankQuestion(s);
+    if (!sess.q || sess.q.sentence.id !== s.id) sess.q = newBlankQuestion(app, s);
     var q = sess.q;
     var doneCount = sess.idx + (q.checked ? 1 : 0);
     var pct = total ? Math.round(doneCount / total * 100) : 0;
-    var meta = dayMeta(s.day);
+    var meta = dayMeta(app, s.day);
+    var scr = app.cfg.scr;
+    var tradHtml = '';
+    if (app.id === 'zh' && app.progress.showTrad && s.traditional && s.traditional !== s.sentence) {
+      tradHtml = '<div class="trad-line">繁 <span class="zh">' + esc(s.traditional) + '</span></div>';
+    }
 
     var sentenceHtml;
     if (q.checked) {
@@ -1216,14 +1744,15 @@
     html += '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     html += '<div class="prompt-wrap">';
     html += '<div class="prompt-label">빈칸에 들어갈 말은?</div>';
-    html += '<div class="jp sentence blank-sentence">' + sentenceHtml + '</div>';
+    html += '<div class="' + scr + ' sentence blank-sentence">' + sentenceHtml + '</div>';
+    html += tradHtml;
     html += '<div class="reading">' + esc(s.reading) + '</div>';
     html += '<div class="meaning-hint">뜻: ' + esc(s.meaning) + '</div>';
     html += '<button type="button" class="speak-btn" id="speakBtn">🔊 발음 듣기</button>';
     html += '</div>';
     html += '<div class="choices grid-2" id="choices">';
     q.choices.forEach(function (c, i) {
-      var cls = 'choice';
+      var cls = 'choice ' + scr;
       if (q.checked) {
         if (c === q.blank.answer) cls += ' correct';
         else if (c === q.picked) cls += ' wrong';
@@ -1242,21 +1771,21 @@
     }
 
     game.innerHTML = html;
-    el('speakBtn').addEventListener('click', function () { tts.speak(s.sentence); });
+    el('speakBtn').addEventListener('click', function () { tts.speak(s.sentence, app.cfg.ttsLang, app.speed); });
 
     if (!q.checked) {
       el('choices').addEventListener('click', function (ev) {
         var btn = ev.target.closest ? ev.target.closest('.choice') : null;
         if (!btn) return;
-        answerBlank(parseInt(btn.getAttribute('data-idx'), 10));
+        answerBlank(app, parseInt(btn.getAttribute('data-idx'), 10));
       });
     } else {
-      el('nextBtn').addEventListener('click', nextBlankQuestion);
+      el('nextBtn').addEventListener('click', function () { nextBlankQuestion(app); });
     }
   }
 
-  function answerBlank(idx) {
-    var sess = state.session;
+  function answerBlank(app, idx) {
+    var sess = app.session;
     if (!sess || sess.type !== 'blank' || !sess.q || sess.q.checked) return;
     var q = sess.q;
     var picked = q.choices[idx];
@@ -1267,27 +1796,27 @@
     q.checked = true;
     q.correct = (picked === q.blank.answer);
 
-    markStudied();
+    markStudied(app);
     if (q.correct) {
       sess.correct++;
-      recordCorrect(s.id);
+      recordCorrect(app, s.id);
     } else {
-      recordWrong(s.id);
+      recordWrong(app, s.id);
     }
-    refreshUi();
-    renderBlankQuestion();
+    refreshUi(app);
+    renderBlankQuestion(app);
   }
 
-  function nextBlankQuestion() {
-    var sess = state.session;
+  function nextBlankQuestion(app) {
+    var sess = app.session;
     if (!sess) return;
     sess.idx++;
     sess.q = null;
-    renderBlankQuestion();
+    renderBlankQuestion(app);
   }
 
   /* ── 결과 요약 (4지선다·빈칸·오답 복습) ── */
-  function renderChoiceSummary(sess) {
+  function renderChoiceSummary(app, sess) {
     var game = el('game');
     var total = sess.pool.length;
     var emoji = '💪';
@@ -1297,12 +1826,12 @@
 
     if (sess.type === 'review') {
       var solved = sess.pool.filter(function (s) {
-        return progress.wrongIds.indexOf(s.id) === -1;
+        return app.progress.wrongIds.indexOf(s.id) === -1;
       }).length;
       emoji = solved === total ? '🎉' : '📝';
       title = '오답 복습 ' + solved + ' / ' + total + '개 해결';
-      sub = progress.wrongIds.length
-        ? '아직 ' + progress.wrongIds.length + '개가 복습 목록에 남아 있어요.'
+      sub = app.progress.wrongIds.length
+        ? '아직 ' + app.progress.wrongIds.length + '개가 복습 목록에 남아 있어요.'
         : '오답을 모두 풀었어요. 오늘 목표 달성!';
     } else {
       var pct = total ? Math.round(sess.correct / total * 100) : 0;
@@ -1321,54 +1850,52 @@
     html += '<div class="summary-actions">';
 
     if (sess.type === 'review') {
-      if (progress.wrongIds.length) {
-        html += '<button type="button" class="primary" id="retryBtn">남은 오답 다시 풀기 (' + progress.wrongIds.length + ')</button>';
+      if (app.progress.wrongIds.length) {
+        html += '<button type="button" class="primary" id="retryBtn">남은 오답 다시 풀기 (' + app.progress.wrongIds.length + ')</button>';
       }
       html += '<button type="button" class="secondary" id="toQuizBtn">문장 맞추기로 가기</button>';
     } else {
       html += '<button type="button" class="primary" id="retryBtn">다시 풀기</button>';
-      if (progress.wrongIds.length) {
-        html += '<button type="button" class="secondary" id="toReviewBtn">오답 복습 (' + progress.wrongIds.length + ')</button>';
+      if (app.progress.wrongIds.length) {
+        html += '<button type="button" class="secondary" id="toReviewBtn">오답 복습 (' + app.progress.wrongIds.length + ')</button>';
       }
       html += '<button type="button" class="ghost" id="toCardsBtn">카드로 한 번 훑기</button>';
     }
     html += '</div></div>';
 
     game.innerHTML = html;
-    if (el('retryBtn')) {
-      el('retryBtn').addEventListener('click', function () { openMode(retryMode); });
-    }
-    if (el('toReviewBtn')) {
-      el('toReviewBtn').addEventListener('click', function () { openMode('review'); });
-    }
-    if (el('toQuizBtn')) {
-      el('toQuizBtn').addEventListener('click', function () { openMode('quiz'); });
-    }
-    if (el('toCardsBtn')) {
-      el('toCardsBtn').addEventListener('click', function () { openMode('card'); });
-    }
+    if (el('retryBtn')) el('retryBtn').addEventListener('click', function () { openMode(app, retryMode); });
+    if (el('toReviewBtn')) el('toReviewBtn').addEventListener('click', function () { openMode(app, 'review'); });
+    if (el('toQuizBtn')) el('toQuizBtn').addEventListener('click', function () { openMode(app, 'quiz'); });
+    if (el('toCardsBtn')) el('toCardsBtn').addEventListener('click', function () { openMode(app, 'card'); });
   }
 
   /* ── ③ 카드 뒤집기 ─────────────────────── */
-  function startCards() {
-    state.session = {
+  function startCards(app) {
+    app.session = {
       type: 'card',
-      cards: sentencesOfDay(state.day).slice(),
+      cards: itemsOfDay(app, app.day).slice(),
       idx: 0,
       flipped: false
     };
-    renderCard();
+    renderCard(app);
   }
 
-  function renderCard() {
-    var sess = state.session;
+  function renderCard(app) {
+    var sess = app.session;
     if (!sess || sess.type !== 'card') return;
     var s = sess.cards[sess.idx];
     if (!s) return;
+    var scr = app.cfg.scr;
 
     var dots = '';
     for (var i = 0; i < sess.cards.length; i++) {
       dots += '<span' + (i === sess.idx ? ' class="on"' : '') + '></span>';
+    }
+
+    var tradBack = '';
+    if (app.id === 'zh' && s.traditional && s.traditional !== s.sentence) {
+      tradBack = '<div class="flash-jp-sm zh">繁 ' + esc(s.traditional) + '</div>';
     }
 
     var html = '';
@@ -1376,13 +1903,14 @@
     html += '<div class="flash-wrap">';
     html += '<div class="flash' + (sess.flipped ? ' flipped' : '') + '" id="flashCard" role="button" tabindex="0" aria-label="카드 뒤집기">';
     html += '<div class="flash-face flash-front">';
-    html += '<div class="flash-tag">앞면 · 일본어</div>';
-    html += '<div class="jp flash-jp">' + esc(s.sentence) + '</div>';
-    html += '<div class="flash-hint">카드를 눌러 읽기와 뜻 보기</div>';
+    html += '<div class="flash-tag">앞면 · ' + (app.id === 'zh' ? '중국어' : '일본어') + '</div>';
+    html += '<div class="' + scr + ' flash-jp">' + esc(s.sentence) + '</div>';
+    html += '<div class="flash-hint">카드를 눌러 ' + (app.id === 'zh' ? '번체·병음·뜻 보기' : '읽기와 뜻 보기') + '</div>';
     html += '</div>';
     html += '<div class="flash-face flash-back">';
-    html += '<div class="flash-tag">뒷면 · 읽기와 뜻</div>';
-    html += '<div class="jp flash-jp-sm">' + esc(s.sentence) + '</div>';
+    html += '<div class="flash-tag">뒷면 · ' + (app.id === 'zh' ? '번체·병음·뜻' : '읽기와 뜻') + '</div>';
+    html += '<div class="' + scr + ' flash-jp-sm">' + esc(s.sentence) + '</div>';
+    html += tradBack;
     html += '<div class="flash-reading">' + esc(s.reading) + '</div>';
     html += '<div class="flash-meaning">' + esc(s.meaning) + '</div>';
     html += '<div class="flash-tip">💡 ' + esc(s.tip) + '</div>';
@@ -1399,65 +1927,65 @@
     el('game').innerHTML = html;
 
     var card = el('flashCard');
-    card.addEventListener('click', flipCard);
+    card.addEventListener('click', function () { flipCard(app); });
     card.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') {
         ev.preventDefault();
-        flipCard();
+        flipCard(app);
       }
     });
-    el('cardSpeak').addEventListener('click', function () { tts.speak(s.sentence); });
-    el('cardPrev').addEventListener('click', function () { moveCard(-1); });
-    el('cardNext').addEventListener('click', function () { moveCard(1); });
+    el('cardSpeak').addEventListener('click', function (ev) { ev.stopPropagation(); tts.speak(s.sentence, app.cfg.ttsLang, app.speed); });
+    el('cardPrev').addEventListener('click', function () { moveCard(app, -1); });
+    el('cardNext').addEventListener('click', function () { moveCard(app, 1); });
   }
 
-  function flipCard() {
-    var sess = state.session;
+  function flipCard(app) {
+    var sess = app.session;
     if (!sess || sess.type !== 'card') return;
     sess.flipped = !sess.flipped;
     var card = el('flashCard');
     if (card) card.classList.toggle('flipped', sess.flipped);
     var hint = el('cardHintTop');
     if (hint) hint.textContent = sess.flipped ? '뒷면 · 다시 누르면 앞면' : '탭해서 뒤집기';
-    if (sess.flipped) markStudied();
+    if (sess.flipped) markStudied(app);
   }
 
-  function moveCard(delta) {
-    var sess = state.session;
+  function moveCard(app, delta) {
+    var sess = app.session;
     if (!sess || sess.type !== 'card') return;
     var next = sess.idx + delta;
     if (next < 0 || next >= sess.cards.length) return;
     sess.idx = next;
     sess.flipped = false;
-    renderCard();
+    renderCard(app);
   }
 
   /* ── ④ 시간제한 콤보 게임 ──────────────── */
-  function remainingSec() {
-    var c = state.combo;
+  function remainingSec(app) {
+    var c = app.combo;
     if (!c) return '0.0';
     return (Math.max(0, c.endAt - Date.now()) / 1000).toFixed(1);
   }
 
-  function remainingPct() {
-    var c = state.combo;
+  function remainingPct(app) {
+    var c = app.combo;
     if (!c) return 0;
     return Math.max(0, Math.min(100, (c.endAt - Date.now()) / COMBO_TIME_MS * 100));
   }
 
-  function stopCombo() {
-    if (!state.combo) return;
-    var c = state.combo;
+  function stopCombo(app) {
+    if (!app || !app.combo) return;
+    var c = app.combo;
     c.running = false;
     if (c.timerId) clearInterval(c.timerId);
     if (c.nextTimer) clearTimeout(c.nextTimer);
-    state.combo = null;
+    app.combo = null;
   }
 
-  function showComboIntro() {
-    stopCombo();
-    var best = progress.bestScore || 0;
-    var bestCombo = progress.bestCombo || 0;
+  function showComboIntro(app) {
+    stopCombo(app);
+    var best = app.progress.bestScore || 0;
+    var bestCombo = app.progress.bestCombo || 0;
     var html = '';
     html += '<div class="combo-intro">';
     html += '<div class="combo-badge">⏱ 60초 도전</div>';
@@ -1467,12 +1995,12 @@
     html += '<button type="button" class="primary" id="comboStartBtn">시작하기</button>';
     html += '</div>';
     el('game').innerHTML = html;
-    el('comboStartBtn').addEventListener('click', startComboRun);
+    el('comboStartBtn').addEventListener('click', function () { startComboRun(app); });
   }
 
-  function startComboRun() {
-    stopCombo();
-    var pool = shuffle(sentencesOfDay(state.day).slice());
+  function startComboRun(app) {
+    stopCombo(app);
+    var pool = shuffle(itemsOfDay(app, app.day).slice());
     if (!pool.length) return;
     var c = {
       pool: pool,
@@ -1488,13 +2016,13 @@
       nextTimer: null,
       running: true
     };
-    state.combo = c;
-    c.timerId = setInterval(comboTick, 100);
-    nextComboQuestion();
+    app.combo = c;
+    c.timerId = setInterval(function () { comboTick(app); }, 100);
+    nextComboQuestion(app);
   }
 
-  function nextComboQuestion() {
-    var c = state.combo;
+  function nextComboQuestion(app) {
+    var c = app.combo;
     if (!c || !c.running) return;
     if (c.pIdx >= c.pool.length) {
       var lastId = c.pool.length ? c.pool[c.pool.length - 1].id : null;
@@ -1505,26 +2033,32 @@
       c.pIdx = 0;
     }
     var s = c.pool[c.pIdx];
-    c.q = { sentence: s, choices: buildMeaningChoices(s) };
-    drawComboQuestion();
+    c.q = { sentence: s, choices: buildMeaningChoices(app, s) };
+    drawComboQuestion(app);
   }
 
-  function drawComboQuestion() {
-    var c = state.combo;
+  function drawComboQuestion(app) {
+    var c = app.combo;
     if (!c || !c.running || !c.q) return;
     var q = c.q;
     var s = q.sentence;
+    var scr = app.cfg.scr;
+    var tradHtml = '';
+    if (app.id === 'zh' && app.progress.showTrad && s.traditional && s.traditional !== s.sentence) {
+      tradHtml = '<div class="trad-line">繁 <span class="zh">' + esc(s.traditional) + '</span></div>';
+    }
 
     var html = '';
     html += '<div class="combo-hud">';
-    html += '<div class="hud-item"><span class="hud-label">남은 시간</span><span class="hud-val" id="comboTime">' + remainingSec() + '</span></div>';
+    html += '<div class="hud-item"><span class="hud-label">남은 시간</span><span class="hud-val" id="comboTime">' + remainingSec(app) + '</span></div>';
     html += '<div class="hud-item"><span class="hud-label">콤보</span><span class="hud-val' + (c.combo > 0 ? ' hot' : '') + '" id="comboCount">' + c.combo + '</span></div>';
     html += '<div class="hud-item"><span class="hud-label">점수</span><span class="hud-val" id="comboScore">' + c.score + '</span></div>';
     html += '</div>';
-    html += '<div class="timebar"><span id="timebarFill" style="width:' + remainingPct() + '%"></span></div>';
+    html += '<div class="timebar"><span id="timebarFill" style="width:' + remainingPct(app) + '%"></span></div>';
     html += '<div class="prompt-wrap">';
     html += '<div class="prompt-label">뜻을 고르세요</div>';
-    html += '<div class="jp sentence">' + esc(s.sentence) + '</div>';
+    html += '<div class="' + scr + ' sentence">' + esc(s.sentence) + '</div>';
+    html += tradHtml;
     html += '<div class="reading">' + esc(s.reading) + '</div>';
     html += '<button type="button" class="speak-btn" id="comboSpeakBtn">🔊 발음 듣기</button>';
     html += '</div>';
@@ -1535,16 +2069,16 @@
     html += '</div>';
 
     el('game').innerHTML = html;
-    el('comboSpeakBtn').addEventListener('click', function () { tts.speak(s.sentence); });
+    el('comboSpeakBtn').addEventListener('click', function () { tts.speak(s.sentence, app.cfg.ttsLang, app.speed); });
     el('comboChoices').addEventListener('click', function (ev) {
       var btn = ev.target.closest ? ev.target.closest('.choice') : null;
       if (!btn) return;
-      answerCombo(parseInt(btn.getAttribute('data-idx'), 10));
+      answerCombo(app, parseInt(btn.getAttribute('data-idx'), 10));
     });
   }
 
-  function answerCombo(idx) {
-    var c = state.combo;
+  function answerCombo(app, idx) {
+    var c = app.combo;
     if (!c || !c.running || !c.q) return;
     var choicesEl = el('comboChoices');
     if (!choicesEl || choicesEl.getAttribute('data-locked') === '1') return;
@@ -1555,7 +2089,7 @@
     var s = c.q.sentence;
     var isCorrect = (picked === s.meaning);
     c.total++;
-    markStudied();
+    markStudied(app);
 
     var btns = choicesEl.querySelectorAll('.choice');
     for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
@@ -1565,11 +2099,11 @@
       c.combo++;
       if (c.combo > c.maxCombo) c.maxCombo = c.combo;
       c.score += 10 + Math.min(c.combo, 5) * 5;
-      recordCorrect(s.id);
+      recordCorrect(app, s.id);
       btns[idx].classList.add('correct');
     } else {
       c.combo = 0;
-      recordWrong(s.id);
+      recordWrong(app, s.id);
       btns[idx].classList.add('wrong');
       for (var j = 0; j < btns.length; j++) {
         if (c.q.choices[j] === s.meaning) btns[j].classList.add('correct');
@@ -1580,18 +2114,18 @@
     var cs = el('comboScore');
     if (ct) { ct.textContent = c.combo; ct.classList.toggle('hot', c.combo > 0); }
     if (cs) cs.textContent = c.score;
-    refreshUi();
+    refreshUi(app);
 
     var wait = isCorrect ? 380 : 800;
     c.nextTimer = setTimeout(function () {
-      if (!state.combo || state.combo !== c || !c.running) return;
+      if (!app.combo || app.combo !== c || !c.running) return;
       c.pIdx++;
-      nextComboQuestion();
+      nextComboQuestion(app);
     }, wait);
   }
 
-  function comboTick() {
-    var c = state.combo;
+  function comboTick(app) {
+    var c = app.combo;
     if (!c || !c.running) return;
     var rem = Math.max(0, c.endAt - Date.now());
     var timeEl = el('comboTime');
@@ -1601,27 +2135,27 @@
       fill.style.width = (rem / COMBO_TIME_MS * 100) + '%';
       fill.classList.toggle('low', rem < 10000);
     }
-    if (rem <= 0) endComboRun();
+    if (rem <= 0) endComboRun(app);
   }
 
-  function endComboRun() {
-    var c = state.combo;
+  function endComboRun(app) {
+    var c = app.combo;
     if (!c) return;
     c.running = false;
     if (c.timerId) { clearInterval(c.timerId); c.timerId = null; }
     if (c.nextTimer) { clearTimeout(c.nextTimer); c.nextTimer = null; }
 
-    var isBest = c.score > (progress.bestScore || 0);
-    if (isBest) progress.bestScore = c.score;
-    if (c.maxCombo > (progress.bestCombo || 0)) progress.bestCombo = c.maxCombo;
-    saveProgress();
+    var isBest = c.score > (app.progress.bestScore || 0);
+    if (isBest) app.progress.bestScore = c.score;
+    if (c.maxCombo > (app.progress.bestCombo || 0)) app.progress.bestCombo = c.maxCombo;
+    saveProgress(app);
 
-    state.combo = null;
-    renderComboResult(c, isBest);
-    refreshUi();
+    app.combo = null;
+    renderComboResult(app, c, isBest);
+    refreshUi(app);
   }
 
-  function renderComboResult(c, isBest) {
+  function renderComboResult(app, c, isBest) {
     var acc = c.total ? Math.round(c.correct / c.total * 100) : 0;
     var html = '';
     html += '<div class="combo-result">';
@@ -1632,66 +2166,496 @@
     html += '<div><span>최대 콤보</span><strong>🔥 ' + c.maxCombo + '</strong></div>';
     html += '<div><span>정답</span><strong>' + c.correct + ' / ' + c.total + '</strong></div>';
     html += '<div><span>정확도</span><strong>' + acc + '%</strong></div>';
-    html += '<div><span>최고 기록</span><strong>' + (progress.bestScore || 0) + '점</strong></div>';
+    html += '<div><span>최고 기록</span><strong>' + (app.progress.bestScore || 0) + '점</strong></div>';
     html += '</div>';
     html += '<div class="summary-actions">';
     html += '<button type="button" class="primary" id="comboAgainBtn">한 번 더</button>';
-    if (progress.wrongIds.length) {
-      html += '<button type="button" class="secondary" id="comboReviewBtn">오답 복습 (' + progress.wrongIds.length + ')</button>';
+    if (app.progress.wrongIds.length) {
+      html += '<button type="button" class="secondary" id="comboReviewBtn">오답 복습 (' + app.progress.wrongIds.length + ')</button>';
     }
     html += '<button type="button" class="ghost" id="comboQuizBtn">문장 맞추기로 돌아가기</button>';
     html += '</div></div>';
 
     el('game').innerHTML = html;
-    el('comboAgainBtn').addEventListener('click', startComboRun);
+    el('comboAgainBtn').addEventListener('click', function () { startComboRun(app); });
     if (el('comboReviewBtn')) {
-      el('comboReviewBtn').addEventListener('click', function () { openMode('review'); });
+      el('comboReviewBtn').addEventListener('click', function () { openMode(app, 'review'); });
     }
-    el('comboQuizBtn').addEventListener('click', function () { openMode('quiz'); });
+    el('comboQuizBtn').addEventListener('click', function () { openMode(app, 'quiz'); });
   }
 
-  /* ── 불러오기 실패 ─────────────────────── */
-  function renderLoadError() {
+  /* ── 한중일 한자 비교 ──────────────────── */
+  function hanjaDiff(c) {
+    return { zhDiff: c.simp !== c.trad, jpDiff: c.jp !== c.trad };
+  }
+
+  function bindSpeakButtons(app) {
+    var btns = el('game').querySelectorAll('.mini-speak');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var lang = b.getAttribute('data-speak') === 'ja' ? 'ja-JP' : 'zh-CN';
+          tts.speak(b.getAttribute('data-text'), lang, 1.0);
+        });
+      })(btns[i]);
+    }
+  }
+
+  function cmpCardHtml(app, c) {
+    var d = hanjaDiff(c);
+    var badges = '';
+    if (d.zhDiff) badges += '<span class="diff-badge">중국 간체≠번체</span>';
+    if (d.jpDiff) badges += '<span class="diff-badge">일본≠한국</span>';
+    if (!badges) badges = '<span class="same-badge">네 모양이 모두 같아요</span>';
+
+    var html = '';
+    html += '<div class="cmp-title"><span class="cmp-ko">' + esc(c.ko) + '</span><span class="cmp-en">한국 훈·음</span></div>';
+    html += '<div class="badge-row">' + badges + '</div>';
+    html += '<div class="cmp-grid">';
+    html += '<div class="cmp-tile' + (d.zhDiff ? ' is-diff' : '') + '">' +
+      '<div class="cmp-label">🇨🇳 중국 간체</div>' +
+      '<div class="han cmp-glyph">' + esc(c.simp) + '</div>' +
+      '<div class="cmp-sub">' + esc(c.pinyin) + '</div>' +
+      '<div class="cmp-flag">' + (d.zhDiff ? '번체와 다름' : '번체와 같음') + '</div>' +
+      '</div>';
+    html += '<div class="cmp-tile">' +
+      '<div class="cmp-label">🇨🇳 중국 번체</div>' +
+      '<div class="han cmp-glyph">' + esc(c.trad) + '</div>' +
+      '<div class="cmp-sub">' + esc(c.pinyin) + '</div>' +
+      '<div class="cmp-flag">한국 한자와 같은 모양</div>' +
+      '</div>';
+    html += '<div class="cmp-tile cmp-tile-ko">' +
+      '<div class="cmp-label">🇰🇷 한국 한자</div>' +
+      '<div class="han cmp-glyph">' + esc(c.trad) + '</div>' +
+      '<div class="cmp-sub">' + esc(c.ko) + '</div>' +
+      '<div class="cmp-flag">훈·음</div>' +
+      '</div>';
+    html += '<div class="cmp-tile' + (d.jpDiff ? ' is-diff' : '') + '">' +
+      '<div class="cmp-label">🇯🇵 일본 신자체</div>' +
+      '<div class="han cmp-glyph">' + esc(c.jp) + '</div>' +
+      '<div class="cmp-sub">음 ' + esc(c.jpOn) + (c.jpKun ? ' · 훈 ' + esc(c.jpKun) : '') + '</div>' +
+      '<div class="cmp-flag">' + (d.jpDiff ? '한국과 다름' : '한국과 같음') + '</div>' +
+      '</div>';
+    html += '</div>';
+
+    html += '<div class="cmp-words">';
+    html += '<div class="word-row word-ko"><span class="word-lang">🇰🇷 한국어 예</span> ' + esc((c.koWords || []).join(' · ')) + '</div>';
+    html += '<div class="word-row"><span class="word-lang">🇨🇳 중국어 단어</span> <span class="zh word-main">' + esc(c.zhWord) + '</span>' +
+      (c.zhWordTrad && c.zhWordTrad !== c.zhWord ? ' <span class="zh word-trad">(' + esc(c.zhWordTrad) + ')</span>' : '') +
+      ' <span class="word-py">' + esc(c.zhWordPinyin) + '</span> ' + esc(c.zhWordMeaning) +
+      ' <button type="button" class="mini-speak" data-speak="zh" data-text="' + esc(c.zhWord) + '" aria-label="중국어 단어 듣기">🔊</button></div>';
+    html += '<div class="word-row"><span class="word-lang">🇯🇵 일본어 단어</span> <span class="jp word-main">' + esc(c.jpWord) + '</span> <span class="word-py">' + esc(c.jpWordKana) + '</span> ' + esc(c.jpWordMeaning) +
+      ' <button type="button" class="mini-speak" data-speak="ja" data-text="' + esc(c.jpWord) + '" aria-label="일본어 단어 듣기">🔊</button></div>';
+    html += '</div>';
+    html += '<div class="cmp-note">💡 ' + esc(c.note) + '</div>';
+    return html;
+  }
+
+  function startCompare(app) {
+    var cards = app.scopeAll ? app.items.slice() : itemsOfDay(app, app.day).slice();
+    var startIdx = 0;
+    if (app.scopeAll) {
+      var first = itemsOfDay(app, app.day)[0];
+      if (first) {
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].id === first.id) { startIdx = i; break; }
+        }
+      }
+    }
+    app.session = { type: 'compare', cards: cards, idx: startIdx };
+    renderCompare(app);
+  }
+
+  function setScope(app, all) {
+    if (app.scopeAll === all) return;
+    var curId = null;
+    if (app.session && app.session.type === 'compare' && app.session.cards && app.session.cards[app.session.idx]) {
+      curId = app.session.cards[app.session.idx].id;
+    }
+    app.scopeAll = all;
+    startCompare(app);
+    if (curId && app.session) {
+      for (var i = 0; i < app.session.cards.length; i++) {
+        if (app.session.cards[i].id === curId) { app.session.idx = i; break; }
+      }
+      renderCompare(app);
+    }
+  }
+
+  function renderCompare(app) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'compare') return;
+    var c = sess.cards[sess.idx];
+    if (!c) return;
+    var total = sess.cards.length;
+    var meta = dayMeta(app, c.day);
+    var dots = '';
+    if (total <= 7) {
+      for (var i = 0; i < total; i++) dots += '<span' + (i === sess.idx ? ' class="on"' : '') + '</span>';
+    }
+
+    var html = '';
+    html += '<div class="q-top"><span>한자 ' + (sess.idx + 1) + ' / ' + total + '</span><span>Day ' + c.day + ' · ' + esc(meta.title || '') + '</span></div>';
+    html += '<div class="scope-row">' +
+      '<button type="button" class="scope-btn' + (!app.scopeAll ? ' active' : '') + '" data-scope="day">이번 날 5자</button>' +
+      '<button type="button" class="scope-btn' + (app.scopeAll ? ' active' : '') + '" data-scope="all">전체 35자</button>' +
+      '</div>';
+    html += '<div class="cmp-wrap">' + cmpCardHtml(app, c) + '</div>';
+    html += '<div class="card-nav">' +
+      '<button type="button" class="ghost" id="cmpPrev"' + (sess.idx === 0 ? ' disabled' : '') + '>◀ 이전</button>' +
+      '<div class="dots">' + dots + '</div>' +
+      '<button type="button" class="ghost" id="cmpNext"' + (sess.idx === total - 1 ? ' disabled' : '') + '>다음 ▶</button>' +
+      '</div>';
+
+    el('game').innerHTML = html;
+    bindSpeakButtons(app);
+    el('cmpPrev').addEventListener('click', function () { moveCompare(app, -1); });
+    el('cmpNext').addEventListener('click', function () { moveCompare(app, 1); });
+    var sbtns = el('game').querySelectorAll('.scope-btn');
+    for (var k = 0; k < sbtns.length; k++) {
+      (function (b) {
+        b.addEventListener('click', function () { setScope(app, b.getAttribute('data-scope') === 'all'); });
+      })(sbtns[k]);
+    }
+  }
+
+  function moveCompare(app, delta) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'compare') return;
+    var next = sess.idx + delta;
+    if (next < 0 || next >= sess.cards.length) return;
+    sess.idx = next;
+    markStudied(app);
+    renderCompare(app);
+  }
+
+  function startHanjaCard(app) {
+    app.session = { type: 'hcard', cards: itemsOfDay(app, app.day).slice(), idx: 0, flipped: false };
+    renderHanjaCard(app);
+  }
+
+  function renderHanjaCard(app) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'hcard') return;
+    var c = sess.cards[sess.idx];
+    if (!c) return;
+
+    var dots = '';
+    for (var i = 0; i < sess.cards.length; i++) {
+      dots += '<span' + (i === sess.idx ? ' class="on"' : '') + '></span>';
+    }
+
+    var html = '';
+    html += '<div class="q-top"><span>카드 ' + (sess.idx + 1) + ' / ' + sess.cards.length + '</span><span id="cardHintTop">' + (sess.flipped ? '뒷면 · 다시 누르면 앞면' : '탭해서 네 가지 모양 보기') + '</span></div>';
+    html += '<div class="flash-wrap">';
+    html += '<div class="flash' + (sess.flipped ? ' flipped' : '') + '" id="flashCard" role="button" tabindex="0" aria-label="카드 뒤집기">';
+    html += '<div class="flash-face flash-front">';
+    html += '<div class="flash-tag">앞면 · 한국 훈·음</div>';
+    html += '<div class="flash-hanja-ko">' + esc(c.hun) + '</div>';
+    html += '<div class="flash-hanja-eum">' + esc(c.eum) + '</div>';
+    html += '<div class="flash-hint">카드를 눌러 간체·번체·일본 모양 보기</div>';
+    html += '</div>';
+    html += '<div class="flash-face flash-back flash-back-hanja">';
+    html += '<div class="flash-tag">뒷면 · 네 가지 모양</div>';
+    html += cmpCardHtml(app, c);
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="card-nav">';
+    html += '<button type="button" class="ghost" id="cardPrev"' + (sess.idx === 0 ? ' disabled' : '') + '>◀ 이전</button>';
+    html += '<div class="dots">' + dots + '</div>';
+    html += '<button type="button" class="ghost" id="cardNext"' + (sess.idx === sess.cards.length - 1 ? ' disabled' : '') + '>다음 ▶</button>';
+    html += '</div>';
+
+    el('game').innerHTML = html;
+    bindSpeakButtons(app);
+
+    var card = el('flashCard');
+    card.addEventListener('click', function () { flipHanjaCard(app); });
+    card.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flipHanjaCard(app); }
+    });
+    el('cardPrev').addEventListener('click', function () { moveHanjaCard(app, -1); });
+    el('cardNext').addEventListener('click', function () { moveHanjaCard(app, 1); });
+  }
+
+  function flipHanjaCard(app) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'hcard') return;
+    sess.flipped = !sess.flipped;
+    var card = el('flashCard');
+    if (card) card.classList.toggle('flipped', sess.flipped);
+    var hint = el('cardHintTop');
+    if (hint) hint.textContent = sess.flipped ? '뒷면 · 다시 누르면 앞면' : '탭해서 네 가지 모양 보기';
+    if (sess.flipped) markStudied(app);
+  }
+
+  function moveHanjaCard(app, delta) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'hcard') return;
+    var next = sess.idx + delta;
+    if (next < 0 || next >= sess.cards.length) return;
+    sess.idx = next;
+    sess.flipped = false;
+    renderHanjaCard(app);
+  }
+
+  function shapeTargetLabel(t) {
+    if (t === 'simp') return '중국 간체';
+    if (t === 'trad') return '중국 번체(한국 한자)';
+    return '일본 신자체';
+  }
+
+  function buildKoChoices(app, c) {
+    var seen = {};
+    seen[c.ko] = true;
+    var picked = [];
+    function take(list) {
+      var arr = shuffle(list.slice());
+      for (var i = 0; i < arr.length && picked.length < 3; i++) {
+        if (!seen[arr[i].ko]) { seen[arr[i].ko] = true; picked.push(arr[i].ko); }
+      }
+    }
+    take(app.items.filter(function (x) { return x.day === c.day && x.id !== c.id; }));
+    if (picked.length < 3) take(app.items.filter(function (x) { return x.day !== c.day && x.id !== c.id; }));
+    while (picked.length < 3) picked.push('—');
+    return shuffle([c.ko].concat(picked));
+  }
+
+  function buildShapeChoices(app, c, target) {
+    var correct = c[target];
+    var seen = {};
+    seen[correct] = true;
+    var picked = [];
+    function take(list) {
+      var arr = shuffle(list.slice());
+      for (var i = 0; i < arr.length && picked.length < 3; i++) {
+        var g = arr[i][target];
+        if (g && !seen[g]) { seen[g] = true; picked.push(g); }
+      }
+    }
+    take(app.items.filter(function (x) { return x.day === c.day && x.id !== c.id; }));
+    if (picked.length < 3) take(app.items.filter(function (x) { return x.day !== c.day && x.id !== c.id; }));
+    while (picked.length < 3) picked.push('—');
+    return shuffle([correct].concat(picked));
+  }
+
+  function startHanjaQuiz(app, mode) {
+    var pool;
+    if (mode === 'review') {
+      pool = shuffle(app.progress.wrongIds.map(function (id) { return itemById(app, id); }).filter(function (c) { return !!c; }));
+      if (!pool.length) { renderHanjaReviewEmpty(app); return; }
+    } else {
+      pool = shuffle(itemsOfDay(app, app.day).slice());
+    }
+    app.session = { type: 'hquiz', mode: mode, pool: pool, idx: 0, correct: 0, q: null };
+    renderHanjaQuestion(app);
+  }
+
+  function newHanjaQuestion(app, c, sess) {
+    var kind;
+    if (sess.mode === 'koquiz') kind = 'ko';
+    else if (sess.mode === 'shapequiz') kind = 'shape';
+    else kind = (Math.random() < 0.5) ? 'ko' : 'shape';
+
+    if (kind === 'ko') {
+      return { char: c, kind: kind, target: null, choices: buildKoChoices(app, c), picked: null, checked: false, correct: false };
+    }
+    var targets = ['simp', 'trad', 'jp'];
+    var target = targets[Math.floor(Math.random() * targets.length)];
+    return { char: c, kind: kind, target: target, choices: buildShapeChoices(app, c, target), picked: null, checked: false, correct: false };
+  }
+
+  function renderHanjaQuestion(app) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'hquiz') return;
+    var total = sess.pool.length;
+    if (sess.idx >= total) { renderHanjaSummary(app, sess); return; }
+
+    var c = sess.pool[sess.idx];
+    if (!sess.q || sess.q.char.id !== c.id) sess.q = newHanjaQuestion(app, c, sess);
+    var q = sess.q;
+    var doneCount = sess.idx + (q.checked ? 1 : 0);
+    var pct = total ? Math.round(doneCount / total * 100) : 0;
+    var meta = dayMeta(app, c.day);
+    var correctAnswer = q.kind === 'ko' ? c.ko : c[q.target];
+
+    var labelText;
+    if (q.kind === 'ko') labelText = '이 한자의 한국 훈·음은?';
+    else labelText = '이 한자의 ' + shapeTargetLabel(q.target) + ' 모양은?';
+    if (sess.mode === 'review') labelText = '오답 복습 · ' + labelText;
+
+    var html = '';
+    html += '<div class="q-top"><span>Q ' + (sess.idx + 1) + ' / ' + total + '</span><span>Day ' + c.day + ' · ' + esc(meta.title || '') + '</span></div>';
+    html += '<div class="progress"><span style="width:' + pct + '%"></span></div>';
+    html += '<div class="prompt-wrap">';
+    html += '<div class="prompt-label">' + esc(labelText) + '</div>';
+    if (q.kind === 'ko') {
+      html += '<div class="han sentence hanja-big">' + esc(c.trad) + '</div>';
+      html += '<div class="reading">중국 간체 <span class="zh">' + esc(c.simp) + '</span> · 일본 <span class="jp">' + esc(c.jp) + '</span></div>';
+      html += '<div class="meaning-hint">뜻: ' + esc(c.hun) + '</div>';
+    } else {
+      html += '<div class="ko-big">' + esc(c.hun) + ' <span class="ko-big-eum">' + esc(c.eum) + '</span></div>';
+      html += '<div class="meaning-hint">뜻: ' + esc(c.hun) + '</div>';
+    }
+    html += '</div>';
+
+    var gridCls = q.kind === 'shape' ? 'choices grid-2' : 'choices';
+    html += '<div class="' + gridCls + '" id="choices">';
+    q.choices.forEach(function (ch, i) {
+      var cls = 'choice' + (q.kind === 'shape' ? ' han' : '');
+      if (q.checked) {
+        if (ch === correctAnswer) cls += ' correct';
+        else if (ch === q.picked) cls += ' wrong';
+        else cls += ' dim';
+      }
+      html += '<button type="button" class="' + cls + '" data-idx="' + i + '"' + (q.checked ? ' disabled' : '') + '>' + esc(ch) + '</button>';
+    });
+    html += '</div>';
+
+    if (q.checked) {
+      html += '<div class="feedback ' + (q.correct ? 'ok' : 'no') + '">' +
+        '<div class="feedback-title">' + (q.correct ? '정답이에요!' : '아쉬워요. 정답은 「' + esc(correctAnswer) + '」') + '</div>' +
+        '<div class="feedback-body"><strong>' + esc(c.ko) + '</strong> · 간체 <span class="zh">' + esc(c.simp) + '</span> (' + esc(c.pinyin) + ') · 번체 <span class="han">' + esc(c.trad) + '</span> · 일본 <span class="jp">' + esc(c.jp) + '</span> (' + esc(c.jpOn) + (c.jpKun ? ' / ' + esc(c.jpKun) : '') + ')<br><span class="tip">💡 ' + esc(c.note) + '</span></div>' +
+        '</div>';
+      html += '<button type="button" class="primary next-btn" id="nextBtn">' + (sess.idx + 1 >= total ? '결과 보기' : '다음 한자 →') + '</button>';
+    }
+
+    el('game').innerHTML = html;
+
+    if (!q.checked) {
+      el('choices').addEventListener('click', function (ev) {
+        var btn = ev.target.closest ? ev.target.closest('.choice') : null;
+        if (!btn) return;
+        answerHanjaChoice(app, parseInt(btn.getAttribute('data-idx'), 10));
+      });
+    } else {
+      el('nextBtn').addEventListener('click', function () { nextHanjaQuestion(app); });
+    }
+  }
+
+  function answerHanjaChoice(app, idx) {
+    var sess = app.session;
+    if (!sess || sess.type !== 'hquiz' || !sess.q || sess.q.checked) return;
+    var q = sess.q;
+    var picked = q.choices[idx];
+    if (typeof picked !== 'string') return;
+    var c = q.char;
+    var correctAnswer = q.kind === 'ko' ? c.ko : c[q.target];
+
+    q.picked = picked;
+    q.checked = true;
+    q.correct = (picked === correctAnswer);
+
+    markStudied(app);
+    if (q.correct) {
+      sess.correct++;
+      recordCorrect(app, c.id);
+    } else {
+      recordWrong(app, c.id);
+    }
+    refreshUi(app);
+    renderHanjaQuestion(app);
+  }
+
+  function nextHanjaQuestion(app) {
+    var sess = app.session;
+    if (!sess) return;
+    sess.idx++;
+    sess.q = null;
+    renderHanjaQuestion(app);
+  }
+
+  function renderHanjaSummary(app, sess) {
+    var total = sess.pool.length;
+    var emoji = '💪';
+    var title = '';
+    var sub = '';
+
+    if (sess.mode === 'review') {
+      var solved = sess.pool.filter(function (c) {
+        return app.progress.wrongIds.indexOf(c.id) === -1;
+      }).length;
+      emoji = solved === total ? '🎉' : '📝';
+      title = '오답 복습 ' + solved + ' / ' + total + '개 해결';
+      sub = app.progress.wrongIds.length
+        ? '아직 ' + app.progress.wrongIds.length + '개가 복습 목록에 남아 있어요.'
+        : '오답을 모두 풀었어요. 오늘 목표 달성!';
+    } else {
+      var pct = total ? Math.round(sess.correct / total * 100) : 0;
+      emoji = pct === 100 ? '🎉' : (pct >= 60 ? '👏' : '💪');
+      title = total + '자 중 ' + sess.correct + '개 맞혔어요';
+      sub = pct === 100
+        ? '완벽해요! 이 날의 5한자를 다 맞혔어요.'
+        : '틀린 한자는 오답 복습에 자동으로 모았어요.';
+    }
+
+    var retryMode = sess.mode === 'review' ? 'review' : sess.mode;
+    var html = '';
+    html += '<div class="summary">';
+    html += '<div class="summary-emoji">' + emoji + '</div>';
+    html += '<h2 class="summary-title">' + title + '</h2>';
+    html += '<p class="summary-sub">' + sub + '</p>';
+    html += '<div class="summary-actions">';
+
+    if (sess.mode === 'review') {
+      if (app.progress.wrongIds.length) {
+        html += '<button type="button" class="primary" id="retryBtn">남은 오답 다시 풀기 (' + app.progress.wrongIds.length + ')</button>';
+      }
+      html += '<button type="button" class="secondary" id="toQuizBtn">훈·음 맞추기로 가기</button>';
+    } else {
+      html += '<button type="button" class="primary" id="retryBtn">다시 풀기</button>';
+      if (app.progress.wrongIds.length) {
+        html += '<button type="button" class="secondary" id="toReviewBtn">오답 복습 (' + app.progress.wrongIds.length + ')</button>';
+      }
+      html += '<button type="button" class="ghost" id="toCompareBtn">비교 카드로 보기</button>';
+    }
+    html += '</div></div>';
+
+    el('game').innerHTML = html;
+    if (el('retryBtn')) el('retryBtn').addEventListener('click', function () { openMode(app, retryMode); });
+    if (el('toReviewBtn')) el('toReviewBtn').addEventListener('click', function () { openMode(app, 'review'); });
+    if (el('toQuizBtn')) el('toQuizBtn').addEventListener('click', function () { openMode(app, 'koquiz'); });
+    if (el('toCompareBtn')) el('toCompareBtn').addEventListener('click', function () { openMode(app, 'compare'); });
+  }
+
+  function renderHanjaReviewEmpty(app) {
     el('game').innerHTML =
       '<div class="summary">' +
-        '<div class="summary-emoji">📡</div>' +
-        '<h2 class="summary-title">문장을 불러오지 못했어요</h2>' +
-        '<p class="summary-sub">인터넷 연결을 확인한 뒤 다시 시도해 주세요.<br>처음에는 인터넷 주소로 한 번 열어야 문장이 저장돼요.</p>' +
+        '<div class="summary-emoji">✨</div>' +
+        '<h2 class="summary-title">복습할 오답이 없어요</h2>' +
+        '<p class="summary-sub">퀴즈에서 틀린 한자가 생기면 여기에 자동으로 모여요.</p>' +
         '<div class="summary-actions">' +
-          '<button type="button" class="primary" id="reloadBtn">다시 불러오기</button>' +
+          '<button type="button" class="primary" id="reviewToQuiz">훈·음 맞추기 하러 가기</button>' +
         '</div>' +
       '</div>';
-    el('reloadBtn').addEventListener('click', function () { location.reload(); });
+    el('reviewToQuiz').addEventListener('click', function () { openMode(app, 'koquiz'); });
   }
 
   /* ── 정적 이벤트 연결 ──────────────────── */
   function bindStaticEvents() {
-    var tabs = document.querySelectorAll('.mode-tab');
-    for (var i = 0; i < tabs.length; i++) {
+    var ltabs = document.querySelectorAll('#langTabs .lang-tab');
+    for (var i = 0; i < ltabs.length; i++) {
       (function (btn) {
-        btn.addEventListener('click', function () { openMode(btn.getAttribute('data-mode')); });
-      })(tabs[i]);
+        btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+      })(ltabs[i]);
     }
 
-    el('reviewBtn').addEventListener('click', function () { openMode('review'); });
-
-    el('speedBtn').addEventListener('click', function () {
-      state.speed = (state.speed === 1.0) ? 0.8 : 1.0;
-      progress.ttsRate = state.speed;
-      saveProgress();
-      refreshUi();
-      toast('듣기 속도를 ' + state.speed.toFixed(1) + '배로 바꿨어요.');
-    });
-
     el('resetBtn').addEventListener('click', function () {
-      if (!window.confirm('학습 기록(연속일·오답·외운 문장·최고 점수)을 모두 지울까요?')) return;
-      progress = defaultProgress();
-      state.speed = progress.ttsRate;
-      saveProgress();
-      refreshUi();
-      var mode = (state.mode === 'review') ? 'quiz' : state.mode;
-      openMode(mode);
-      toast('학습 기록을 지웠어요.');
+      var app = currentApp();
+      if (!app) return;
+      var what = app.cfg.kind === 'hanja' ? '익힌 한자' : '외운 문장';
+      if (!window.confirm("'" + app.cfg.label + "' 학습 기록(연속일·오답·" + what + '·최고 점수)을 모두 지울까요?')) return;
+      app.progress = defaultProgress(app.id);
+      app.speed = app.progress.ttsRate;
+      saveProgress(app);
+      refreshUi(app);
+      renderPhraseList(app);
+      var nextMode = app.mode;
+      if (nextMode === 'review') nextMode = app.cfg.kind === 'hanja' ? 'koquiz' : 'quiz';
+      openMode(app, nextMode);
+      toast(app.cfg.label + ' 학습 기록을 지웠어요.');
     });
   }
 
@@ -1702,43 +2666,43 @@
              (location.hostname === 'localhost') ||
              (location.hostname === '127.0.0.1');
     if (!ok) return;
-    navigator.serviceWorker.register('./sw.js').catch(function () { /* 오프라인 캐시는 없어도 동작 */ });
+    var hadController = !!navigator.serviceWorker.controller;
+    try {
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) { hadController = true; return; }
+        location.reload();
+      });
+    } catch (e) { /* 무시 */ }
+
+    navigator.serviceWorker.register('./sw.js').then(function (reg) {
+      if (reg && typeof reg.update === 'function') {
+        try { reg.update(); } catch (e) { /* 무시 */ }
+      }
+    }).catch(function () { /* 오프라인 캐시는 없어도 동작 */ });
   }
 
-  async function init() {
-    state.todayDay = computeTodayDay();
-    state.day = state.todayDay;
-    state.speed = progress.ttsRate;
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem(TAB_KEY); } catch (e) { /* 무시 */ }
+    currentTab = (saved === 'zh' || saved === 'hanja' || saved === 'ja') ? saved : 'ja';
+
+    TAB_IDS.forEach(function (id) {
+      apps[id] = createApp(id);
+      apps[id].todayDay = computeTodayDay();
+      apps[id].day = apps[id].todayDay;
+      apps[id].speed = apps[id].progress.ttsRate;
+    });
+
     bindStaticEvents();
-    refreshUi();
+    switchTab(currentTab);
 
-    try {
-      var res = await fetch(DATA_URL);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      if (!data || !Array.isArray(data.days) || !Array.isArray(data.sentences) || !data.sentences.length) {
-        throw new Error('데이터 형식 오류');
-      }
+    // 다른 탭 데이터도 뒤에서 미리 받아 둠 (오프라인 대비)
+    TAB_IDS.forEach(function (id) {
+      var a = apps[id];
+      if (a && !a.loaded && !a.loading) loadData(a).catch(function () { /* 무시 */ });
+    });
 
-      state.data = data;
-      state.sentences = data.sentences.slice().sort(function (a, b) { return a.id - b.id; });
-      state.days = data.days.slice().sort(function (a, b) { return a.day - b.day; });
-      if (!state.days.length) {
-        for (var d = 1; d <= 7; d++) state.days.push({ day: d, title: 'Day ' + d, theme: '' });
-      }
-      if (data.title) {
-        document.title = data.title;
-        el('appTitle').textContent = data.title;
-      }
-      if (data.subtitle) el('appSub').textContent = data.subtitle;
-
-      renderDayTabs();
-      refreshUi();
-      openMode('quiz');
-      registerServiceWorker();
-    } catch (err) {
-      renderLoadError();
-    }
+    registerServiceWorker();
   }
 
   if (document.readyState === 'loading') {
